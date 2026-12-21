@@ -1,10 +1,46 @@
-# RepoStride launch checks
+# When did workflow memory save tokens?
 
-210 local tests passed on Windows. An offline replay of the node-semver tilde-range task now returns the earlier verified range check. That prompt informed development. There was no new live token comparison for this change.
+**A useful hint can replace a search.** In three small exercises, Codex ran one fewer shell command per task with a matching workflow in memory. The same pattern did not hold across unfamiliar repository bugs.
 
-The results below are from the earlier Reflex builds. They measure different task sets and cannot predict savings on an individual repository. The current CLI and data folder are named repostride and .repostride.
+![Two earlier trials. Total tokens fell 36.45% across three seeded exercises and 0.17% across three unfamiliar fixes.](docs/media/results.png)
 
-# Reflex 10.2 beta 2 · Controlled repeat tasks
+## What counted as savings?
+
+These are **sums across three tasks per trial**, with one Codex run per side. Both sides passed the targeted checks in all six pairs. Reflex was the earlier name of RepoStride. These trials used different versions, repositories and prompts. They do not isolate the effect of upgrading.
+
+| Trial | Input including cache + output | Uncached input only | Output only |
+|---|---:|---:|---:|
+| Repeated tasks, plain Codex | 215,255 | 15,130 | 847 |
+| Repeated tasks, Reflex 10.2 Beta 2 | 136,792 | 10,216 | 557 |
+| Unfamiliar fixes, plain Codex | 230,520 | 16,286 | 1,886 |
+| Unfamiliar fixes, Reflex 10.2 Beta 1 | 230,132 | 20,100 | 1,957 |
+
+Total tokens include cached input. Subtract cached input from input to get uncached input. Compare each column separately. The trials recorded no billing amounts. A smaller total can coincide with more uncached input, as it did on the unfamiliar fixes.
+
+## Three unfamiliar fixes
+
+The earlier [cold-start comparison](bench/cold102.json) used separate copies of each starting revision without learned workflows. Two prompts were chosen because an offline replay produced hints, and one because it did not. These prompts were already known to the developers.
+
+| Repository and task | Plain tokens | With memory | Change | Hint sent |
+|---|---:|---:|---:|---|
+| node-semver · wildcard validation | 86,575 | 102,901 | 18.86% more | No |
+| Day.js · nested locale updates | 80,878 | 63,250 | 21.80% fewer | Yes |
+| Day.js · minimum and maximum dates | 63,067 | 63,981 | 1.45% more | Yes |
+
+Even the pair with no hint differed by 16,326 tokens. Run-to-run variation matters. On the last pair, the agent received a relevant path and still used more tokens.
+
+## Check your own runs
+
+1. Start from identical project copies. Use the same prompt, model, reasoning settings and checks. Record which prior sessions were available.
+2. Run plain Codex and the RepoStride launcher separately. Disable any extra hooks for both arms. Alternate which arm runs first and repeat each task.
+3. Verify both fixes independently. Report failures and silent runs. Check whether the agent actually used a hint or skipped a search.
+4. Compare completed Codex JSONL traces locally with `repostride compare base.jsonl with.jsonl`. Compare uncached input, cached input and output separately before estimating cost. Keep raw logs private.
+
+## Current RepoStride release
+
+210 tests passed locally on Windows. The previously missed node-semver tilde-range prompt now returns a prior test in an offline replay. That prompt informed development. This checks retrieval only. No new live savings measurement was made for the renamed release.
+
+## Three seeded repeat tasks
 
 209/209 automated tests passed. One live Codex pair per task, with each arm starting from identical JavaScript sources in separate folders. Each task changed a single default and preserved overrides. The RepoStride arm received two simulated prior edits with real passing Node tests. Prompts were preselected to match the verified route. Both arms passed the target test and separate default and override checks in all three pairs.
 
@@ -15,11 +51,11 @@ The results below are from the earlier Reflex builds. They measure different tas
 | Expiry | 75,871 | 45,121 | 40.53% |
 | Combined | 215,255 | 136,792 | 36.45% |
 
-Uncached input plus output fell from 15,977 to 10,773. Shell commands fell from nine to six, including three versus zero detected searches or listings. See bench/repeat102b.json for paired usage in table order. These are deliberately simple variations of one task type, with one trial each. They compare against plain Codex, not Beta 1. Cache reuse and run variability affect results. No billing data was measured.
+Uncached input plus output fell from 15,977 to 10,773. Shell commands fell from nine to six, including three versus zero detected searches or listings. See [paired usage](bench/repeat102b.json) in table order. These are deliberately simple variations of one task type, with one trial each. They compare against plain Codex, not Beta 1. Cache reuse and run variability affect results. No billing data was measured.
 
 In the earlier Beta 1 cold-start trial on three different real-repository tasks, total tokens fell only 0.17% and uncached input increased 23.42%. The two experiments cannot establish a version improvement.
 
-# Reflex 10.2 beta 1 · Evaluation
+## Reflex 10.2 beta 1 · Evaluation
 
 ## 10.2 offline checks
 
@@ -27,7 +63,7 @@ All 206 tests passed (203 existing and 3 new). The skills suite passed 36/36 and
 
 On the same 20 previously used prompts with clean project copies, no Git history and no saved workflows, 10.1 emitted zero hints and 10.2 emitted four. The four pointed to Day.js updateLocale, duration (twice) and minMax source/test pairs. The other 16 received no hint. These prompts informed development, so this measures coverage on known examples. It does not establish general accuracy, completed fixes, speed or billing savings. No new live agent runs were performed.
 
-# Historical results for Reflex 10.1 beta 1
+## Historical results for Reflex 10.1 beta 1
 
 ## Local regression checks
 

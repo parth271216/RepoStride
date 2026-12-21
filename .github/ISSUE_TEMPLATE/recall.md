@@ -1,11 +1,15 @@
 ---
-name: Wrong or missing reminder
+name: Missed hint or wasted tokens
 about: Report a missed, stale or unnecessary suggestion using a small example
 title: "[Recall] "
 ---
 ### What did you expect?
 
 ### What happened instead?
+
+### Did the agent use the hint or search again?
+
+If you compared runs, include total and uncached input counts, pass/fail results and the number of repeats. Estimates are welcome if labeled.
 
 ### Minimal reproduction
 

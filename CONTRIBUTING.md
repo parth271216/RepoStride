@@ -2,6 +2,10 @@
 
 A good first contribution is a small example where RepoStride chose the wrong test or missed a relevant one. Use made-up file names and a minimal disposable project. Include the intended behavior, the actual result and the command that reproduces it.
 
+## Help us measure token use
+
+A report that shows where RepoStride added work is especially useful. Did your agent follow the suggested test, search again, or ignore the reminder? Follow the [paired comparison guide](BENCHMARKS.md#check-your-own-runs) and share aggregate counts only.
+
 ## Run locally
 
 Use Node.js 20 or newer with Git on PATH. No model credentials are needed for the offline checks.

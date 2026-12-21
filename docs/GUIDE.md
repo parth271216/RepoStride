@@ -1,6 +1,82 @@
-# RepoStride 10.2 user guide
+# RepoStride user guide
 
-[Quick start and history controls](../README.md)
+**Start here** · [Try the demo](../README.md#quick-start) · [Connect your agent](#learn-from-work) · [Measure token use](#measure-token-use) · [Control your history](#control-your-history)
+
+RepoStride can save tokens when a short hint lets an agent skip a larger search result. A hint that the agent ignores adds input. Check what the agent actually did before drawing conclusions from a token count.
+
+## Pick a starting point
+
+| I want to… | Start with |
+|---|---|
+| See the idea without sharing my chats | Run `npm start` from the downloaded source |
+| Find useful tests from past sessions | Run `repostride start` in the project and open the printed URL |
+| Skip chat discovery | Run `repostride start --no-history` in a fresh project |
+| Preview a reminder without calling an AI | Run `repostride decide "Fix login.js"` with a real project path |
+| See recorded token use | Run `repostride usage` after metered Codex turns |
+| Compare two completed runs | Run `repostride compare base.jsonl with.jsonl` |
+
+## What happens on day one
+
+Suppose two prior sessions edited `login.js` and passed `node --test behavior.test.js`. The test filename gives little away. When you ask to fix login, RepoStride can suggest the test before you teach it a phrase.
+
+```text
+Past checks (unverified): login.js / behavior.test.js
+```
+
+- **Discover.** RepoStride builds a file and Git index and scans supported local JSONL logs. It checks the recorded working directory against the real project path. A matching folder name alone is insufficient.
+- **Reconstruct.** RepoStride pairs supported read, edit and test actions with their results. A routine needs an edit, a successful test result, a recognizable passing summary and a session ID. Copied logs with the same ID count once. A partial link can appear for review without qualifying as a routine.
+- **Suggest.** A history hint requires the same routine in two distinct sessions, one unambiguous target and unchanged tracked files. A recognized failed result blocks that test while present in the scan. A hint contains test paths and optionally the source name, capped at 24 estimated tokens or your lower limit. RepoStride never runs historical commands automatically.
+- **Verify.** Past results describe an earlier checkout. They stay separate from live verified workflows. Live evidence and current direct test imports take priority. If the evidence is weak, you may see no suggestion.
+
+## Control your history
+
+| Command | Effect |
+|---|---|
+| `repostride history` | Preview a scan without writing the results |
+| `repostride history --show` | Inspect saved routines without rescanning logs |
+| `repostride history --save` | Refresh the index once |
+| `repostride ui --history` | Show the local map and refresh history every minute |
+| `repostride history --watch` | Refresh every minute without a dashboard |
+| `repostride history --clear` | Remove this project's history index |
+
+Press Ctrl+C to stop a watcher before clearing. Watchers run only while the command is active. They reuse unchanged records and reparse changed files. No service starts at login. An older `repostride setup` invocation still skips chat discovery unless you add `--history`.
+
+## Limits and privacy
+
+Discovery checks up to 100 recent files per client, 8 MiB per file and 32 MiB per client, within a bounded directory search. It may read logs for other projects locally to check metadata. The default roots are `~/.codex/sessions` and `~/.claude/projects`. The corresponding environment overrides are `CODEX_HOME` and `CLAUDE_CONFIG_DIR`. Missing metadata, unusual formats, subdirectory sessions, unsupported tools, shell chains and parallel operations can leave gaps. This beta focuses on JS, TS and Python sources with recognized Node or pytest checks.
+
+The history index stores relative file paths, supported commands, hashed identifiers, fingerprints and scan metadata in `.repostride/history.json`. It excludes prompt text, raw transcripts, source contents and command output. Keep `.repostride/` private. Storage is local and unencrypted. The index expires after seven days without refresh. Clearing it leaves original chats, live workflow memory and the Git index intact.
+
+## Agent compatibility
+
+| Client | What works |
+|---|---|
+| Claude Code and Codex | Built-in project hooks and local session history discovery. [Set up hooks](#learn-from-work). |
+| Other clients with local stdio MCP support | Request a workflow or plan from an initialized project. MCP alone does not record new workflows or import the client's history. |
+
+We haven't verified Cursor, Windsurf, Gemini CLI, GitHub Copilot, Cline or Antigravity individually. If your client can launch a local MCP server, try the configuration below.
+
+<details>
+<summary>Connect a local MCP client</summary>
+
+After installing the CLI, run `repostride init` in your trusted project. Use `repostride init --no-history` to skip local chat discovery.
+
+In the client's MCP settings, choose **stdio**, set the command to `repostride`, and supply two separate arguments, `mcp` and the absolute project path. For example, a client that accepts an `mcpServers` object might use the following format.
+
+```json
+{
+  "mcpServers": {
+    "repostride": {
+      "command": "repostride",
+      "args": ["mcp", "/absolute/path/to/project"]
+    }
+  }
+}
+```
+
+Replace the example path. Check that the client lists `repostride_recall` and `repostride_plan`. A lookup can return an empty result when evidence is weak. Your client may send returned paths or commands to its model provider.
+
+</details>
 
 ## Ordering multiple checks
 
@@ -26,7 +102,9 @@ Decisions are plain text under `~/.repostride-decisions`, keyed by the real proj
 
 **Local dashboard.** Run `repostride ui` to inspect confidence scores, recent check outcomes, related modules and discovered patterns. Preview a request without calling an agent. Mute or enable individual workflows. Scores are heuristics. The demo uses fictional data and disables project previews.
 
-**Shorter command output.** Use `repostride run -- git ls-files` or `repostride run -- rg login` to group repeated directory prefixes. Selected pnpm progress lines fold in supported package commands. For a human-readable diff overview, use `repostride run --save original.diff -- git diff` with a new private output path. The raw copy is required before unchanged diff context can be folded. Never pipe the overview to a patch tool. Failed commands preserve stdout. Only selected successful commands in opt-in Claude hooks are automatically rewritten. The Codex launcher does not intercept arbitrary command output.
+## Shorter command output
+
+Use `repostride run -- git ls-files` or `repostride run -- rg login` to group repeated directory prefixes. Selected pnpm progress lines fold in supported package commands. For a human-readable diff overview, use `repostride run --save original.diff -- git diff` with a new private output path. The raw copy is required before unchanged diff context can be folded. Never pipe the overview to a patch tool. Failed commands preserve stdout. Only selected successful commands in opt-in Claude hooks are automatically rewritten. The Codex launcher does not intercept arbitrary command output.
 
 See [benchmarks and limitations](../BENCHMARKS.md). Run `npm test`, `npm run benchmark:skills` and `npm run benchmark:output` from source. The live comparison covers only two tasks.
 
