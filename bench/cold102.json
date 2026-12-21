@@ -1,0 +1,132 @@
+{
+  "version": "10.2.0-beta.1",
+  "design": "One fresh pair per previously replayed prompt. Two selected for hints and one for silence. Codex CLI 0.179.0, gpt-6.3-astra low. Targeted upstream behavior checks only. No billing measurement.",
+  "rows": [
+    {
+      "i": 1,
+      "repo": "semver",
+      "commit": "e583226b165edd6530502cf731eda334527af6fe",
+      "parent": "6b77aa84a648a4b54ea32a21e6db60ebd54d5040",
+      "prompt": "Fix x-range validation. A numeric component after a wildcard should invalidate the range, including alternatives. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "classes/range.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 85879,
+      "cached": 78807,
+      "uncached": 7072,
+      "output": 696,
+      "total": 86575,
+      "seconds": 56.889,
+      "initial": "cb59deea323362a29f57d87bd452e159a0f77ee6f4032380c4c68a5a4cd86b00"
+    },
+    {
+      "i": 1,
+      "repo": "semver",
+      "commit": "e583226b165edd6530502cf731eda334527af6fe",
+      "parent": "6b77aa84a648a4b54ea32a21e6db60ebd54d5040",
+      "prompt": "Fix x-range validation. A numeric component after a wildcard should invalidate the range, including alternatives. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "classes/range.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 102146,
+      "cached": 95533,
+      "uncached": 6613,
+      "output": 755,
+      "total": 102901,
+      "seconds": 61.193,
+      "initial": "cb59deea323362a29f57d87bd452e159a0f77ee6f4032380c4c68a5a4cd86b00"
+    },
+    {
+      "i": 11,
+      "repo": "dayjs",
+      "commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477",
+      "parent": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+      "prompt": "Fix updateLocale so partial nested object updates preserve existing sibling keys while arrays are still replaced. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/plugin/updateLocale/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 80294,
+      "cached": 75351,
+      "uncached": 4943,
+      "output": 584,
+      "total": 80878,
+      "seconds": 39.158,
+      "initial": "dc69e9aa6884c99f018a818e8844931fa441a183a09e6e50af177eb9e136e459"
+    },
+    {
+      "i": 11,
+      "repo": "dayjs",
+      "commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477",
+      "parent": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+      "prompt": "Fix updateLocale so partial nested object updates preserve existing sibling keys while arrays are still replaced. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "Inspect first (unverified): src/plugin/updateLocale/index.js + test/plugin/updateLocale.test.js",
+      "changed": [
+        "src/plugin/updateLocale/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 62662,
+      "cached": 57837,
+      "uncached": 4825,
+      "output": 588,
+      "total": 63250,
+      "seconds": 30.348,
+      "initial": "dc69e9aa6884c99f018a818e8844931fa441a183a09e6e50af177eb9e136e459"
+    },
+    {
+      "i": 18,
+      "repo": "dayjs",
+      "commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+      "parent": "013968f609c32e2269df69b4dd1feb2e8e1e035a",
+      "prompt": "Fix minMax handling of a single date and null entries among dates, including array inputs. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/plugin/minMax/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 62461,
+      "cached": 58190,
+      "uncached": 4271,
+      "output": 606,
+      "total": 63067,
+      "seconds": 50.111,
+      "initial": "c1f3e2fcc7d44a1bda35f835f627a75fbfa3b2a4bc1c4c7b008e67a02f6c03ba"
+    },
+    {
+      "i": 18,
+      "repo": "dayjs",
+      "commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+      "parent": "013968f609c32e2269df69b4dd1feb2e8e1e035a",
+      "prompt": "Fix minMax handling of a single date and null entries among dates, including array inputs. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "Inspect first (unverified): src/plugin/minMax/index.js + test/plugin/minMax.test.js",
+      "changed": [
+        "src/plugin/minMax/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 63367,
+      "cached": 54705,
+      "uncached": 8662,
+      "output": 614,
+      "total": 63981,
+      "seconds": 42.021,
+      "initial": "c1f3e2fcc7d44a1bda35f835f627a75fbfa3b2a4bc1c4c7b008e67a02f6c03ba"
+    }
+  ]
+}

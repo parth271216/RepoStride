@@ -1,0 +1,402 @@
+[
+  {
+    "name": "slice",
+    "test": "const f=require('./slice'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],[3]],[[[1,2,3],1],[2,3]],[[[],2],[]],[[[3,5],0],[3,5]],[[[2,3,4],3],[]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "toLength",
+    "test": "const f=require('./toLength'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],3],[[-2.8],0],[[0],0],[[\"5\"],5],[[\"abc\"],0],[[false],0],[[null],0],[[[]],0],[[{}],0],[[[1]],1]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "head",
+    "test": "const f=require('./head'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],3],[[[1,1,4]],1],[[[[1,2],[2,3]]],[1,2]],[[[8]],8],[[[null,1,0]],null]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "xor",
+    "test": "const f=require('./xor'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2],[2,3]],[1,3]],[[[1],[1]],[]],[[[],[]],[]],[[[4,5],[3,4]],[5,3]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isArrayLike",
+    "test": "const f=require('./isArrayLike'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],false],[[-2.8],false],[[0],false],[[\"5\"],true],[[\"abc\"],true],[[false],false],[[null],false],[[[]],true],[[{}],false],[[[1]],true]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "uniq",
+    "test": "const f=require('./uniq'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[3,2,0]],[[[]],[]],[[[1,1,4]],[1,4]],[[[[1,2],[2,3]]],[[1,2],[2,3]]],[[[8]],[8]],[[[null,1,0]],[null,1,0]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "filter",
+    "test": "const f=require('./filter'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[{\"a\":2},{\"a\":0}],\"a\"],[{\"a\":2}]],[[[],\"a\"],[]],[[[{\"a\":4},{\"a\":1}],\"a\"],[{\"a\":4},{\"a\":1}]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "toLower",
+    "test": "const f=require('./toLower'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"hello world\"],[[\" x Y_z  \"],\" x y_z  \"],[[\"fôôBar\"],\"fôôbar\"],[[\"A.B[0]\"],\"a.b[0]\"],[[\"cat\"],\"cat\"],[[\"&amp; <abc>\"],\"&amp; <abc>\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "dropRight",
+    "test": "const f=require('./dropRight'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],[1]],[[[1,2,3],1],[1,2]],[[[],2],[]],[[[3,5],0],[3,5]],[[[2,3,4],3],[]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "inRange",
+    "test": "const f=require('./inRange'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3,4],true],[[2,2],false],[[-1,4],false],[[4,-3],false],[[8,2],false],[[0,1],true]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "repeat",
+    "test": "const f=require('./repeat'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"abc\",\"a\"],\"\"],[[\"abc\",\"c\"],\"\"],[[\"abc\",5],\"abcabcabcabcabc\"],[[\"1\",3],\"111\"],[[\"foo bar\",\" \"],\"\"],[[\"\",2],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "join",
+    "test": "const f=require('./join'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],\"12223\"],[[[1,2,3],1],\"11213\"],[[[],2],\"\"],[[[3,5],0],\"305\"],[[[2,3,4],3],\"23334\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isNil",
+    "test": "const f=require('./isNil'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],false],[[-2.8],false],[[0],false],[[\"5\"],false],[[\"abc\"],false],[[false],false],[[null],true],[[[]],false],[[{}],false],[[[1]],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "fromPairs",
+    "test": "const f=require('./fromPairs'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[]],{}],[[[[1,2],[2,3]]],{\"1\":2,\"2\":3}]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "pick",
+    "test": "const f=require('./pick'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[{\"a\":1},\"a\"],{\"a\":1}],[[{\"b\":2},\"a\"],{}],[[{\"a\":{\"c\":4}},\"a.c\"],{\"a\":{\"c\":4}}]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "kebabCase",
+    "test": "const f=require('./kebabCase'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"hello-world\"],[[\" x Y_z  \"],\"x-y-z\"],[[\"fôôBar\"],\"foo-bar\"],[[\"A.B[0]\"],\"a-b-0\"],[[\"cat\"],\"cat\"],[[\"&amp; <abc>\"],\"amp-abc\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "uniqBy",
+    "test": "const f=require('./uniqBy'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[3,2,0]],[[[]],[]],[[[1,1,4]],[1,4]],[[[[1,2],[2,3]]],[[1,2],[2,3]]],[[[8]],[8]],[[[null,1,0]],[null,1,0]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "multiply",
+    "test": "const f=require('./multiply'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3,4],12],[[2,2],4],[[-1,4],-4],[[4,-3],-12],[[8,2],16],[[0,1],0]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "toString",
+    "test": "const f=require('./toString'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"Hello WORLD\"],[[\" x Y_z  \"],\" x Y_z  \"],[[\"fôôBar\"],\"fôôBar\"],[[\"A.B[0]\"],\"A.B[0]\"],[[\"cat\"],\"cat\"],[[\"&amp; <abc>\"],\"&amp; <abc>\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "sortedIndex",
+    "test": "const f=require('./sortedIndex'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],1],[[[1,2,3],1],0],[[[],2],0],[[[3,5],0],0],[[[2,3,4],3],1]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isSafeInteger",
+    "test": "const f=require('./isSafeInteger'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],false],[[-2.8],false],[[0],true],[[\"5\"],false],[[\"abc\"],false],[[false],false],[[null],false],[[[]],false],[[{}],false],[[[1]],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "tail",
+    "test": "const f=require('./tail'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[2,3,0]],[[[]],[]],[[[1,1,4]],[1,4]],[[[[1,2],[2,3]]],[[2,3]]],[[[8]],[]],[[[null,1,0]],[1,0]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isMatch",
+    "test": "const f=require('./isMatch'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2],[2,3]],false],[[[1],[1]],true],[[[],[]],true],[[[4,5],[3,4]],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isUndefined",
+    "test": "const f=require('./isUndefined'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],false],[[-2.8],false],[[0],false],[[\"5\"],false],[[\"abc\"],false],[[false],false],[[null],false],[[[]],false],[[{}],false],[[[1]],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "keysIn",
+    "test": "const f=require('./keysIn'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[\"0\",\"1\",\"2\",\"3\"]],[[[]],[]],[[[1,1,4]],[\"0\",\"1\",\"2\"]],[[[[1,2],[2,3]]],[\"0\",\"1\"]],[[[8]],[\"0\"]],[[[null,1,0]],[\"0\",\"1\",\"2\"]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "sortBy",
+    "test": "const f=require('./sortBy'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[{\"a\":2},{\"a\":0}],\"a\"],[{\"a\":0},{\"a\":2}]],[[[],\"a\"],[]],[[[{\"a\":4},{\"a\":1}],\"a\"],[{\"a\":1},{\"a\":4}]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "trimEnd",
+    "test": "const f=require('./trimEnd'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"Hello WORLD\"],[[\" x Y_z  \"],\" x Y_z\"],[[\"fôôBar\"],\"fôôBar\"],[[\"A.B[0]\"],\"A.B[0]\"],[[\"cat\"],\"cat\"],[[\"&amp; <abc>\"],\"&amp; <abc>\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "nth",
+    "test": "const f=require('./nth'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],3],[[[1,2,3],1],2],[[[3,5],0],3]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "toFinite",
+    "test": "const f=require('./toFinite'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],3.15],[[-2.8],-2.8],[[0],0],[[\"5\"],5],[[\"abc\"],0],[[false],0],[[null],0],[[[]],0],[[{}],0],[[[1]],1]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "truncate",
+    "test": "const f=require('./truncate'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"abc\",\"a\"],\"abc\"],[[\"abc\",\"c\"],\"abc\"],[[\"abc\",5],\"abc\"],[[\"1\",3],\"1\"],[[\"foo bar\",\" \"],\"foo bar\"],[[\"\",2],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "union",
+    "test": "const f=require('./union'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2],[2,3]],[1,2,3]],[[[1],[1]],[1]],[[[],[]],[]],[[[4,5],[3,4]],[4,5,3]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isObjectLike",
+    "test": "const f=require('./isObjectLike'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],false],[[-2.8],false],[[0],false],[[\"5\"],false],[[\"abc\"],false],[[false],false],[[null],false],[[[]],true],[[{}],true],[[[1]],true]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "size",
+    "test": "const f=require('./size'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],4],[[[]],0],[[[1,1,4]],3],[[[[1,2],[2,3]]],2],[[[8]],1],[[[null,1,0]],3]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "map",
+    "test": "const f=require('./map'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[{\"a\":2},{\"a\":0}],\"a\"],[2,0]],[[[],\"a\"],[]],[[[{\"a\":4},{\"a\":1}],\"a\"],[4,1]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "startCase",
+    "test": "const f=require('./startCase'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"Hello WORLD\"],[[\" x Y_z  \"],\"X Y Z\"],[[\"fôôBar\"],\"Foo Bar\"],[[\"A.B[0]\"],\"A B 0\"],[[\"cat\"],\"Cat\"],[[\"&amp; <abc>\"],\"Amp Abc\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "drop",
+    "test": "const f=require('./drop'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],[3]],[[[1,2,3],1],[2,3]],[[[],2],[]],[[[3,5],0],[3,5]],[[[2,3,4],3],[]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "lte",
+    "test": "const f=require('./lte'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3,4],true],[[2,2],true],[[-1,4],true],[[4,-3],false],[[8,2],false],[[0,1],true]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "startsWith",
+    "test": "const f=require('./startsWith'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"abc\",\"a\"],true],[[\"abc\",\"c\"],false],[[\"abc\",5],false],[[\"1\",3],false],[[\"foo bar\",\" \"],false],[[\"\",2],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "sortedLastIndexOf",
+    "test": "const f=require('./sortedLastIndexOf'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],1],[[[1,2,3],1],0],[[[],2],-1],[[[3,5],0],-1],[[[2,3,4],3],1]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isNull",
+    "test": "const f=require('./isNull'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],false],[[-2.8],false],[[0],false],[[\"5\"],false],[[\"abc\"],false],[[false],false],[[null],true],[[[]],false],[[{}],false],[[[1]],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "flattenDeep",
+    "test": "const f=require('./flattenDeep'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[3,2,3,0]],[[[]],[]],[[[1,1,4]],[1,1,4]],[[[[1,2],[2,3]]],[1,2,2,3]],[[[8]],[8]],[[[null,1,0]],[null,1,0]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "get",
+    "test": "const f=require('./get'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[{\"a\":1},\"a\"],1],[[{\"a\":{\"c\":4}},\"a.c\"],4]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "deburr",
+    "test": "const f=require('./deburr'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"Hello WORLD\"],[[\" x Y_z  \"],\" x Y_z  \"],[[\"fôôBar\"],\"fooBar\"],[[\"A.B[0]\"],\"A.B[0]\"],[[\"cat\"],\"cat\"],[[\"&amp; <abc>\"],\"&amp; <abc>\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "mean",
+    "test": "const f=require('./mean'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],2],[[[1,1,4]],2],[[[8]],8],[[[null,1,0]],0.3333333333333333]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "subtract",
+    "test": "const f=require('./subtract'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3,4],-1],[[2,2],0],[[-1,4],-5],[[4,-3],7],[[8,2],6],[[0,1],-1]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "words",
+    "test": "const f=require('./words'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],[\"Hello\",\"WORLD\"]],[[\" x Y_z  \"],[\"x\",\"Y\",\"z\"]],[[\"fôôBar\"],[\"fôô\",\"Bar\"]],[[\"A.B[0]\"],[\"A\",\"B\",\"0\"]],[[\"cat\"],[\"cat\"]],[[\"&amp; <abc>\"],[\"amp\",\"abc\"]],[[\"\"],[]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "lastIndexOf",
+    "test": "const f=require('./lastIndexOf'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],1],[[[1,2,3],1],0],[[[],2],-1],[[[3,5],0],-1],[[[2,3,4],3],1]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isInteger",
+    "test": "const f=require('./isInteger'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],false],[[-2.8],false],[[0],true],[[\"5\"],false],[[\"abc\"],false],[[false],false],[[null],false],[[[]],false],[[{}],false],[[[1]],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "initial",
+    "test": "const f=require('./initial'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[3,2,3]],[[[]],[]],[[[1,1,4]],[1,1]],[[[[1,2],[2,3]]],[[1,2]]],[[[8]],[]],[[[null,1,0]],[null,1]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isEqual",
+    "test": "const f=require('./isEqual'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2],[2,3]],false],[[[1],[1]],true],[[[],[]],true],[[[4,5],[3,4]],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isEmpty",
+    "test": "const f=require('./isEmpty'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],true],[[-2.8],true],[[0],true],[[\"5\"],false],[[\"abc\"],false],[[false],true],[[null],true],[[[]],true],[[{}],true],[[[1]],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "keys",
+    "test": "const f=require('./keys'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[\"0\",\"1\",\"2\",\"3\"]],[[[]],[]],[[[1,1,4]],[\"0\",\"1\",\"2\"]],[[[[1,2],[2,3]]],[\"0\",\"1\"]],[[[8]],[\"0\"]],[[[null,1,0]],[\"0\",\"1\",\"2\"]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "some",
+    "test": "const f=require('./some'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[{\"a\":2},{\"a\":0}],\"a\"],true],[[[],\"a\"],false],[[[{\"a\":4},{\"a\":1}],\"a\"],true]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "trim",
+    "test": "const f=require('./trim'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"Hello WORLD\"],[[\" x Y_z  \"],\"x Y_z\"],[[\"fôôBar\"],\"fôôBar\"],[[\"A.B[0]\"],\"A.B[0]\"],[[\"cat\"],\"cat\"],[[\"&amp; <abc>\"],\"&amp; <abc>\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "takeRight",
+    "test": "const f=require('./takeRight'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],[2,3]],[[[1,2,3],1],[3]],[[[],2],[]],[[[3,5],0],[]],[[[2,3,4],3],[2,3,4]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "toInteger",
+    "test": "const f=require('./toInteger'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],3],[[-2.8],-2],[[0],0],[[\"5\"],5],[[\"abc\"],0],[[false],0],[[null],0],[[[]],0],[[{}],0],[[[1]],1]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "split",
+    "test": "const f=require('./split'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"abc\",\"a\"],[\"\",\"bc\"]],[[\"abc\",\"c\"],[\"ab\",\"\"]],[[\"abc\",5],[\"abc\"]],[[\"1\",3],[\"1\"]],[[\"foo bar\",\" \"],[\"foo\",\"bar\"]],[[\"\",2],[\"\"]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "concat",
+    "test": "const f=require('./concat'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],[1,2,3,2]],[[[1,2,3],1],[1,2,3,1]],[[[],2],[2]],[[[3,5],0],[3,5,0]],[[[2,3,4],3],[2,3,4,3]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isObject",
+    "test": "const f=require('./isObject'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],false],[[-2.8],false],[[0],false],[[\"5\"],false],[[\"abc\"],false],[[false],false],[[null],false],[[[]],true],[[{}],true],[[[1]],true]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "reverse",
+    "test": "const f=require('./reverse'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[0,3,2,3]],[[[]],[]],[[[1,1,4]],[4,1,1]],[[[[1,2],[2,3]]],[[2,3],[1,2]]],[[[8]],[8]],[[[null,1,0]],[0,1,null]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "meanBy",
+    "test": "const f=require('./meanBy'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[{\"a\":2},{\"a\":0}],\"a\"],1],[[[{\"a\":4},{\"a\":1}],\"a\"],2.5]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "snakeCase",
+    "test": "const f=require('./snakeCase'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"hello_world\"],[[\" x Y_z  \"],\"x_y_z\"],[[\"fôôBar\"],\"foo_bar\"],[[\"A.B[0]\"],\"a_b_0\"],[[\"cat\"],\"cat\"],[[\"&amp; <abc>\"],\"amp_abc\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "chunk",
+    "test": "const f=require('./chunk'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],[[1,2],[3]]],[[[1,2,3],1],[[1],[2],[3]]],[[[],2],[]],[[[3,5],0],[]],[[[2,3,4],3],[[2,3,4]]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "gte",
+    "test": "const f=require('./gte'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3,4],false],[[2,2],true],[[-1,4],false],[[4,-3],true],[[8,2],true],[[0,1],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "endsWith",
+    "test": "const f=require('./endsWith'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"abc\",\"a\"],false],[[\"abc\",\"c\"],true],[[\"abc\",5],false],[[\"1\",3],false],[[\"foo bar\",\" \"],false],[[\"\",2],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "sortedLastIndex",
+    "test": "const f=require('./sortedLastIndex'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],2],[[[1,2,3],1],1],[[[],2],0],[[[3,5],0],0],[[[2,3,4],3],2]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isNaN",
+    "test": "const f=require('./isNaN'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],false],[[-2.8],false],[[0],false],[[\"5\"],false],[[\"abc\"],false],[[false],false],[[null],false],[[[]],false],[[{}],false],[[[1]],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "flatten",
+    "test": "const f=require('./flatten'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[3,2,3,0]],[[[]],[]],[[[1,1,4]],[1,1,4]],[[[[1,2],[2,3]]],[1,2,2,3]],[[[8]],[8]],[[[null,1,0]],[null,1,0]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "hasIn",
+    "test": "const f=require('./hasIn'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[{\"a\":1},\"a\"],true],[[{\"b\":2},\"a\"],false],[[{\"a\":{\"c\":4}},\"a.c\"],true]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "capitalize",
+    "test": "const f=require('./capitalize'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"Hello world\"],[[\" x Y_z  \"],\" x y_z  \"],[[\"fôôBar\"],\"Fôôbar\"],[[\"A.B[0]\"],\"A.b[0]\"],[[\"cat\"],\"Cat\"],[[\"&amp; <abc>\"],\"&amp; <abc>\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "valuesIn",
+    "test": "const f=require('./valuesIn'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[3,2,3,0]],[[[]],[]],[[[1,1,4]],[1,1,4]],[[[[1,2],[2,3]]],[[1,2],[2,3]]],[[[8]],[8]],[[[null,1,0]],[null,1,0]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "add",
+    "test": "const f=require('./add'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3,4],7],[[2,2],4],[[-1,4],3],[[4,-3],1],[[8,2],10],[[0,1],1]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "upperCase",
+    "test": "const f=require('./upperCase'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"HELLO WORLD\"],[[\" x Y_z  \"],\"X Y Z\"],[[\"fôôBar\"],\"FOO BAR\"],[[\"A.B[0]\"],\"A B 0\"],[[\"cat\"],\"CAT\"],[[\"&amp; <abc>\"],\"AMP ABC\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "indexOf",
+    "test": "const f=require('./indexOf'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],1],[[[1,2,3],1],0],[[[],2],-1],[[[3,5],0],-1],[[[2,3,4],3],1]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "toNumber",
+    "test": "const f=require('./toNumber'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],3.15],[[-2.8],-2.8],[[0],0],[[\"5\"],5],[[false],0],[[null],0],[[[]],0],[[[1]],1]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "last",
+    "test": "const f=require('./last'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],0],[[[1,1,4]],4],[[[[1,2],[2,3]]],[2,3]],[[[8]],8],[[[null,1,0]],0]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "zipObject",
+    "test": "const f=require('./zipObject'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2],[2,3]],{\"1\":2,\"2\":3}],[[[1],[1]],{\"1\":1}],[[[],[]],{}],[[[4,5],[3,4]],{\"4\":3,\"5\":4}]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isArrayLikeObject",
+    "test": "const f=require('./isArrayLikeObject'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],false],[[-2.8],false],[[0],false],[[\"5\"],false],[[\"abc\"],false],[[false],false],[[null],false],[[[]],true],[[{}],false],[[[1]],true]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "toArray",
+    "test": "const f=require('./toArray'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[3,2,3,0]],[[[]],[]],[[[1,1,4]],[1,1,4]],[[[[1,2],[2,3]]],[[1,2],[2,3]]],[[[8]],[8]],[[[null,1,0]],[null,1,0]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "every",
+    "test": "const f=require('./every'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[{\"a\":2},{\"a\":0}],\"a\"],false],[[[],\"a\"],true],[[[{\"a\":4},{\"a\":1}],\"a\"],true]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "toUpper",
+    "test": "const f=require('./toUpper'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"HELLO WORLD\"],[[\" x Y_z  \"],\" X Y_Z  \"],[[\"fôôBar\"],\"FÔÔBAR\"],[[\"A.B[0]\"],\"A.B[0]\"],[[\"cat\"],\"CAT\"],[[\"&amp; <abc>\"],\"&AMP; <ABC>\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "take",
+    "test": "const f=require('./take'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],[1,2]],[[[1,2,3],1],[1]],[[[],2],[]],[[[3,5],0],[]],[[[2,3,4],3],[2,3,4]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "defaultTo",
+    "test": "const f=require('./defaultTo'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3,4],3],[[2,2],2],[[-1,4],-1],[[4,-3],4],[[8,2],8],[[0,1],0]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "pad",
+    "test": "const f=require('./pad'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"abc\",\"a\"],\"abc\"],[[\"abc\",\"c\"],\"abc\"],[[\"abc\",5],\" abc \"],[[\"1\",3],\" 1 \"],[[\"foo bar\",\" \"],\"foo bar\"],[[\"\",2],\"  \"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "fill",
+    "test": "const f=require('./fill'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],[2,2,2]],[[[1,2,3],1],[1,1,1]],[[[],2],[]],[[[3,5],0],[0,0]],[[[2,3,4],3],[3,3,3]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isPlainObject",
+    "test": "const f=require('./isPlainObject'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],false],[[-2.8],false],[[0],false],[[\"5\"],false],[[\"abc\"],false],[[false],false],[[null],false],[[[]],false],[[{}],true],[[[1]],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "unzip",
+    "test": "const f=require('./unzip'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[]],[[[]],[]],[[[1,1,4]],[]],[[[[1,2],[2,3]]],[[1,2],[2,3]]],[[[8]],[]],[[[null,1,0]],[]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "omit",
+    "test": "const f=require('./omit'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[{\"a\":1},\"a\"],{}],[[{\"b\":2},\"a\"],{\"b\":2}],[[{\"a\":{\"c\":4}},\"a.c\"],{\"a\":{}}]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "lowerCase",
+    "test": "const f=require('./lowerCase'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"hello world\"],[[\" x Y_z  \"],\"x y z\"],[[\"fôôBar\"],\"foo bar\"],[[\"A.B[0]\"],\"a b 0\"],[[\"cat\"],\"cat\"],[[\"&amp; <abc>\"],\"amp abc\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "flattenDepth",
+    "test": "const f=require('./flattenDepth'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[3,2,3,0]],[[[]],[]],[[[1,1,4]],[1,1,4]],[[[[1,2],[2,3]]],[1,2,2,3]],[[[8]],[8]],[[[null,1,0]],[null,1,0]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "divide",
+    "test": "const f=require('./divide'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3,4],0.75],[[2,2],1],[[-1,4],-0.25],[[4,-3],-1.3333333333333333],[[8,2],4],[[0,1],0]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "toPath",
+    "test": "const f=require('./toPath'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],[\"Hello WORLD\"]],[[\" x Y_z  \"],[\" x Y_z  \"]],[[\"fôôBar\"],[\"fôôBar\"]],[[\"A.B[0]\"],[\"A\",\"B\",\"0\"]],[[\"cat\"],[\"cat\"]],[[\"&amp; <abc>\"],[\"&amp; <abc>\"]],[[\"\"],[]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "sortedIndexOf",
+    "test": "const f=require('./sortedIndexOf'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[1,2,3],2],1],[[[1,2,3],1],0],[[[],2],-1],[[[3,5],0],-1],[[[2,3,4],3],1]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "isFinite",
+    "test": "const f=require('./isFinite'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[3.15],true],[[-2.8],true],[[0],true],[[\"5\"],false],[[\"abc\"],false],[[false],false],[[null],false],[[[]],false],[[{}],false],[[[1]],false]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "compact",
+    "test": "const f=require('./compact'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[3,2,3]],[[[]],[]],[[[1,1,4]],[1,1,4]],[[[[1,2],[2,3]]],[[1,2],[2,3]]],[[[8]],[8]],[[[null,1,0]],[1]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "has",
+    "test": "const f=require('./has'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[{\"a\":1},\"a\"],true],[[{\"b\":2},\"a\"],false],[[{\"a\":{\"c\":4}},\"a.c\"],true]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "camelCase",
+    "test": "const f=require('./camelCase'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"helloWorld\"],[[\" x Y_z  \"],\"xYZ\"],[[\"fôôBar\"],\"fooBar\"],[[\"A.B[0]\"],\"aB0\"],[[\"cat\"],\"cat\"],[[\"&amp; <abc>\"],\"ampAbc\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "values",
+    "test": "const f=require('./values'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[3,2,3,0]],[3,2,3,0]],[[[]],[]],[[[1,1,4]],[1,1,4]],[[[[1,2],[2,3]]],[[1,2],[2,3]]],[[[8]],[8]],[[[null,1,0]],[null,1,0]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "orderBy",
+    "test": "const f=require('./orderBy'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[[{\"a\":2},{\"a\":0}],\"a\"],[{\"a\":0},{\"a\":2}]],[[[],\"a\"],[]],[[[{\"a\":4},{\"a\":1}],\"a\"],[{\"a\":1},{\"a\":4}]]])assert.deepEqual(f(...args),want)});\n"
+  },
+  {
+    "name": "trimStart",
+    "test": "const f=require('./trimStart'),assert=require('node:assert/strict');\nrequire('node:test')('regression',()=>{for(const [args,want] of [[[\"Hello WORLD\"],\"Hello WORLD\"],[[\" x Y_z  \"],\"x Y_z  \"],[[\"fôôBar\"],\"fôôBar\"],[[\"A.B[0]\"],\"A.B[0]\"],[[\"cat\"],\"cat\"],[[\"&amp; <abc>\"],\"&amp; <abc>\"],[[\"\"],\"\"]])assert.deepEqual(f(...args),want)});\n"
+  }
+]

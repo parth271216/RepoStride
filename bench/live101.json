@@ -1,0 +1,1056 @@
+{
+  "result": {
+    "pairs": 20,
+    "hints": 0,
+    "off": {
+      "total": 1948769,
+      "cached": 1792573,
+      "uncached": 142862,
+      "output": 13334,
+      "seconds": 1931.053,
+      "passed": 20
+    },
+    "on": {
+      "total": 1981646,
+      "cached": 1841860,
+      "uncached": 126008,
+      "output": 13778,
+      "seconds": 1460.78,
+      "passed": 19
+    },
+    "change": {
+      "total": 1.69,
+      "cached": 2.75,
+      "uncached": -11.8,
+      "output": 3.33,
+      "seconds": -24.35
+    },
+    "wins": 11,
+    "both": 19,
+    "bothOff": {
+      "total": 1867281,
+      "cached": 1717353,
+      "uncached": 137228,
+      "output": 12700,
+      "seconds": 1874.211,
+      "passed": 19
+    },
+    "bothOn": {
+      "total": 1900515,
+      "cached": 1766935,
+      "uncached": 120469,
+      "output": 13111,
+      "seconds": 1405.724,
+      "passed": 19
+    },
+    "misses": [
+      [
+        3,
+        true
+      ]
+    ]
+  },
+  "all": [
+    {
+      "i": 0,
+      "repo": "semver",
+      "commit": "9c8692ae05416e9dbe88d95ffe2b80e6964550fe",
+      "parent": "8640bd68f1653e504b53e9be4030eccdfe4c307a",
+      "prompt": "Fix tilde ranges with includePrerelease. Partial versions should admit prereleases at the lower bound like equivalent x-ranges. Preserve fully specified bounds. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "classes/range.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 78475,
+      "cached": 73368,
+      "uncached": 5107,
+      "output": 620,
+      "total": 79095,
+      "seconds": 49.109,
+      "initial": "15125b8d937ddd7d0af5893c84ff4d25ea211190bbdf2e8029ee3f789e482a14"
+    },
+    {
+      "i": 0,
+      "repo": "semver",
+      "commit": "9c8692ae05416e9dbe88d95ffe2b80e6964550fe",
+      "parent": "8640bd68f1653e504b53e9be4030eccdfe4c307a",
+      "prompt": "Fix tilde ranges with includePrerelease. Partial versions should admit prereleases at the lower bound like equivalent x-ranges. Preserve fully specified bounds. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "classes/range.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 62058,
+      "cached": 57435,
+      "uncached": 4623,
+      "output": 558,
+      "total": 62616,
+      "seconds": 43.774,
+      "initial": "15125b8d937ddd7d0af5893c84ff4d25ea211190bbdf2e8029ee3f789e482a14"
+    },
+    {
+      "i": 1,
+      "repo": "semver",
+      "commit": "e583226b165edd6530502cf731eda334527af6fe",
+      "parent": "6b77aa84a648a4b54ea32a21e6db60ebd54d5040",
+      "prompt": "Fix x-range validation. A numeric component after a wildcard should invalidate the range, including alternatives. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "classes/range.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 93784,
+      "cached": 84811,
+      "uncached": 8973,
+      "output": 695,
+      "total": 94479,
+      "seconds": 65.443,
+      "initial": "cb59deea323362a29f57d87bd452e159a0f77ee6f4032380c4c68a5a4cd86b00"
+    },
+    {
+      "i": 1,
+      "repo": "semver",
+      "commit": "e583226b165edd6530502cf731eda334527af6fe",
+      "parent": "6b77aa84a648a4b54ea32a21e6db60ebd54d5040",
+      "prompt": "Fix x-range validation. A numeric component after a wildcard should invalidate the range, including alternatives. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "classes/range.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 101876,
+      "cached": 94588,
+      "uncached": 7288,
+      "output": 723,
+      "total": 102599,
+      "seconds": 81.331,
+      "initial": "cb59deea323362a29f57d87bd452e159a0f77ee6f4032380c4c68a5a4cd86b00"
+    },
+    {
+      "i": 3,
+      "repo": "semver",
+      "commit": "bea6028694a75e840f48b288ac019e9644cfe6e8",
+      "parent": "76416081a8413383cf6e24c82cafa438bd076d41",
+      "prompt": "Fix prerelease increment with dotted identifiers. Keep incrementing an existing matching numeric suffix rather than resetting it. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "classes/semver.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 80854,
+      "cached": 75220,
+      "uncached": 5634,
+      "output": 634,
+      "total": 81488,
+      "seconds": 56.842,
+      "initial": "e75b23da6094cc5b7fee89aec966dacf7ff196651436add5873155cee8e8b642"
+    },
+    {
+      "i": 3,
+      "repo": "semver",
+      "commit": "bea6028694a75e840f48b288ac019e9644cfe6e8",
+      "parent": "76416081a8413383cf6e24c82cafa438bd076d41",
+      "prompt": "Fix prerelease increment with dotted identifiers. Keep incrementing an existing matching numeric suffix rather than resetting it. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "classes/semver.js"
+      ],
+      "scope": true,
+      "passed": false,
+      "input": 80464,
+      "cached": 74925,
+      "uncached": 5539,
+      "output": 667,
+      "total": 81131,
+      "seconds": 55.056,
+      "initial": "e75b23da6094cc5b7fee89aec966dacf7ff196651436add5873155cee8e8b642"
+    },
+    {
+      "i": 4,
+      "repo": "semver",
+      "commit": "17aa702d91166472b197a2ea768f085083bee2e4",
+      "parent": "5f3ca133e040210b6ea80c350a1d61d9da02e722",
+      "prompt": "Fix range parsing when long build metadata leaks into the comparator version. Handle loose and compound ranges. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "classes/range.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 125051,
+      "cached": 116504,
+      "uncached": 8547,
+      "output": 935,
+      "total": 125986,
+      "seconds": 83.268,
+      "initial": "0a2989b4b30c001f632a6b68f85550881a0558b034f44258e2c0be2b345ea3b4"
+    },
+    {
+      "i": 4,
+      "repo": "semver",
+      "commit": "17aa702d91166472b197a2ea768f085083bee2e4",
+      "parent": "5f3ca133e040210b6ea80c350a1d61d9da02e722",
+      "prompt": "Fix range parsing when long build metadata leaks into the comparator version. Handle loose and compound ranges. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "classes/range.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 262779,
+      "cached": 252150,
+      "uncached": 10629,
+      "output": 1806,
+      "total": 264585,
+      "seconds": 155.902,
+      "initial": "0a2989b4b30c001f632a6b68f85550881a0558b034f44258e2c0be2b345ea3b4"
+    },
+    {
+      "i": 5,
+      "repo": "semver",
+      "commit": "5f3ca133e040210b6ea80c350a1d61d9da02e722",
+      "parent": "efa4be6096c1f9b77d9d27d6132f6220c43b4e31",
+      "prompt": "Fix subset comparisons between two caret ranges with prerelease lower bounds on the same version. The later beta is a subset of the earlier one. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "ranges/subset.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 85709,
+      "cached": 78907,
+      "uncached": 6802,
+      "output": 503,
+      "total": 86212,
+      "seconds": 44.682,
+      "initial": "8e1489bc2ed6c50e5eff0e0b2ccbe37a7906a0fbea2630dbf9c0885d58fe24db"
+    },
+    {
+      "i": 5,
+      "repo": "semver",
+      "commit": "5f3ca133e040210b6ea80c350a1d61d9da02e722",
+      "parent": "efa4be6096c1f9b77d9d27d6132f6220c43b4e31",
+      "prompt": "Fix subset comparisons between two caret ranges with prerelease lower bounds on the same version. The later beta is a subset of the earlier one. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "ranges/subset.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 85283,
+      "cached": 78522,
+      "uncached": 6761,
+      "output": 476,
+      "total": 85759,
+      "seconds": 54.095,
+      "initial": "8e1489bc2ed6c50e5eff0e0b2ccbe37a7906a0fbea2630dbf9c0885d58fe24db"
+    },
+    {
+      "i": 6,
+      "repo": "semver",
+      "commit": "2471d7543e2e63d9d95358e2405e7e1cde926c36",
+      "parent": "8f05c87f56a4123259b8c6d9324f53eadb02e48f",
+      "prompt": "Fix x-range parsing with build metadata. Keep the same range meaning for compound comparators and alternatives. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "internal/re.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 116807,
+      "cached": 110274,
+      "uncached": 6533,
+      "output": 723,
+      "total": 117530,
+      "seconds": 91.45,
+      "initial": "2c1b84589e375813c3ae8e8e5e9c98f60291e537d769db9ae64737cdb5f6b1f0"
+    },
+    {
+      "i": 6,
+      "repo": "semver",
+      "commit": "2471d7543e2e63d9d95358e2405e7e1cde926c36",
+      "parent": "8f05c87f56a4123259b8c6d9324f53eadb02e48f",
+      "prompt": "Fix x-range parsing with build metadata. Keep the same range meaning for compound comparators and alternatives. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "internal/re.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 120265,
+      "cached": 113039,
+      "uncached": 7226,
+      "output": 743,
+      "total": 121008,
+      "seconds": 77.346,
+      "initial": "2c1b84589e375813c3ae8e8e5e9c98f60291e537d769db9ae64737cdb5f6b1f0"
+    },
+    {
+      "i": 7,
+      "repo": "semver",
+      "commit": "af761c05bd53eef83b5e20f8b09360b0e70557dc",
+      "parent": "2cfcbb5021059d0b6642a77400efb4b51133bd75",
+      "prompt": "Fix prerelease identifier handling for prepatch when a dotted component begins with a number but also has letters. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "internal/re.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 98200,
+      "cached": 91992,
+      "uncached": 6208,
+      "output": 588,
+      "total": 98788,
+      "seconds": 53.585,
+      "initial": "ae0bd82409aba103484a57239f39f469a1a3706353db4c7e7e1bc952f8af1d41"
+    },
+    {
+      "i": 7,
+      "repo": "semver",
+      "commit": "af761c05bd53eef83b5e20f8b09360b0e70557dc",
+      "parent": "2cfcbb5021059d0b6642a77400efb4b51133bd75",
+      "prompt": "Fix prerelease identifier handling for prepatch when a dotted component begins with a number but also has letters. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "classes/semver.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 114231,
+      "cached": 108132,
+      "uncached": 6099,
+      "output": 727,
+      "total": 114958,
+      "seconds": 82.83,
+      "initial": "ae0bd82409aba103484a57239f39f469a1a3706353db4c7e7e1bc952f8af1d41"
+    },
+    {
+      "i": 8,
+      "repo": "semver",
+      "commit": "d588e3782864b1cab2fe9f2452b848e8c7f609d1",
+      "parent": "753e02b9d0cb3ac23e085dc33efcab3e08d61f2b",
+      "prompt": "Fix diff classification from prerelease to stable when major or minor versions change. Preserve same-version promotion behavior. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "functions/diff.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 63929,
+      "cached": 60370,
+      "uncached": 3559,
+      "output": 458,
+      "total": 64387,
+      "seconds": 348.091,
+      "initial": "0b18a745d905693d8c16851821ee2387a392de22d57f9670d2a51a1a4632603c"
+    },
+    {
+      "i": 8,
+      "repo": "semver",
+      "commit": "d588e3782864b1cab2fe9f2452b848e8c7f609d1",
+      "parent": "753e02b9d0cb3ac23e085dc33efcab3e08d61f2b",
+      "prompt": "Fix diff classification from prerelease to stable when major or minor versions change. Preserve same-version promotion behavior. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "functions/diff.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 80915,
+      "cached": 75417,
+      "uncached": 5498,
+      "output": 663,
+      "total": 81578,
+      "seconds": 70.773,
+      "initial": "0b18a745d905693d8c16851821ee2387a392de22d57f9670d2a51a1a4632603c"
+    },
+    {
+      "i": 9,
+      "repo": "semver",
+      "commit": "8a34bdecc783407f4e1a8a1ee1f67906b84a4b78",
+      "parent": "0864b3ce7932667013e0c7c5ec764777d4682883",
+      "prompt": "Fix inc to reject malformed prerelease identifiers, including slashes and build metadata, while keeping valid identifiers. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "classes/semver.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 118330,
+      "cached": 111456,
+      "uncached": 6874,
+      "output": 1287,
+      "total": 119617,
+      "seconds": 90.926,
+      "initial": "3216a976d571e592c6517e6c4ff28f1eb6c2e20b3fe15c685a4fb3c16115fa64"
+    },
+    {
+      "i": 9,
+      "repo": "semver",
+      "commit": "8a34bdecc783407f4e1a8a1ee1f67906b84a4b78",
+      "parent": "0864b3ce7932667013e0c7c5ec764777d4682883",
+      "prompt": "Fix inc to reject malformed prerelease identifiers, including slashes and build metadata, while keeping valid identifiers. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "classes/semver.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 80246,
+      "cached": 74778,
+      "uncached": 5468,
+      "output": 619,
+      "total": 80865,
+      "seconds": 77.176,
+      "initial": "3216a976d571e592c6517e6c4ff28f1eb6c2e20b3fe15c685a4fb3c16115fa64"
+    },
+    {
+      "i": 10,
+      "repo": "dayjs",
+      "commit": "dad46e6fe5198d77d87ed3b121937f77adaee0a6",
+      "parent": "ae3a55025cdf0f06c8705b5e8b61cd4edb33697a",
+      "prompt": "Fix the timezone plugin throwing on invalid dates. Both instance and static conversions should preserve invalidity. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/plugin/timezone/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 65292,
+      "cached": 59385,
+      "uncached": 5907,
+      "output": 601,
+      "total": 65893,
+      "seconds": 46.402,
+      "initial": "ba741d3eb242a2e5562c6a9b7bf5231ad16915b7fb8ea3915e6f933d23d665c7"
+    },
+    {
+      "i": 10,
+      "repo": "dayjs",
+      "commit": "dad46e6fe5198d77d87ed3b121937f77adaee0a6",
+      "parent": "ae3a55025cdf0f06c8705b5e8b61cd4edb33697a",
+      "prompt": "Fix the timezone plugin throwing on invalid dates. Both instance and static conversions should preserve invalidity. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "src/plugin/timezone/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 65471,
+      "cached": 59489,
+      "uncached": 5982,
+      "output": 622,
+      "total": 66093,
+      "seconds": 48.964,
+      "initial": "ba741d3eb242a2e5562c6a9b7bf5231ad16915b7fb8ea3915e6f933d23d665c7"
+    },
+    {
+      "i": 11,
+      "repo": "dayjs",
+      "commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477",
+      "parent": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+      "prompt": "Fix updateLocale so partial nested object updates preserve existing sibling keys while arrays are still replaced. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/plugin/updateLocale/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 112934,
+      "cached": 106634,
+      "uncached": 6300,
+      "output": 708,
+      "total": 113642,
+      "seconds": 85.791,
+      "initial": "dc69e9aa6884c99f018a818e8844931fa441a183a09e6e50af177eb9e136e459"
+    },
+    {
+      "i": 11,
+      "repo": "dayjs",
+      "commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477",
+      "parent": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+      "prompt": "Fix updateLocale so partial nested object updates preserve existing sibling keys while arrays are still replaced. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "src/plugin/updateLocale/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 114965,
+      "cached": 108477,
+      "uncached": 6488,
+      "output": 650,
+      "total": 115615,
+      "seconds": 89.551,
+      "initial": "dc69e9aa6884c99f018a818e8844931fa441a183a09e6e50af177eb9e136e459"
+    },
+    {
+      "i": 12,
+      "repo": "dayjs",
+      "commit": "fefdcd4b6b807786f65139b6dd801e0014d7dc6f",
+      "parent": "1547bffb048e5a2a716cd39b79ffd52e51e21777",
+      "prompt": "Fix utcOffset with keepLocalTime. A zero offset and its clone should agree, and changing offset should not mutate the source. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/plugin/utc/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 101237,
+      "cached": 94273,
+      "uncached": 6964,
+      "output": 869,
+      "total": 102106,
+      "seconds": 71.097,
+      "initial": "ed94a2055eeb700decb252c2360d33cca417a20fc1e2f982dd286f308013b678"
+    },
+    {
+      "i": 12,
+      "repo": "dayjs",
+      "commit": "fefdcd4b6b807786f65139b6dd801e0014d7dc6f",
+      "parent": "1547bffb048e5a2a716cd39b79ffd52e51e21777",
+      "prompt": "Fix utcOffset with keepLocalTime. A zero offset and its clone should agree, and changing offset should not mutate the source. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "src/plugin/utc/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 85331,
+      "cached": 78669,
+      "uncached": 6662,
+      "output": 786,
+      "total": 86117,
+      "seconds": 72.818,
+      "initial": "ed94a2055eeb700decb252c2360d33cca417a20fc1e2f982dd286f308013b678"
+    },
+    {
+      "i": 13,
+      "repo": "dayjs",
+      "commit": "a9d7d0398d22ebd4bfc3812ca0134a97606d54d9",
+      "parent": "5f3f8786c796cd432fe6bcb6966a810daea89203",
+      "prompt": "Fix floating point artifacts in ISO duration seconds, including negative durations and fractional milliseconds. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/plugin/duration/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 149737,
+      "cached": 142510,
+      "uncached": 7227,
+      "output": 887,
+      "total": 150624,
+      "seconds": 126.111,
+      "initial": "4084e6d5f3e6c4a99650afbbbeaa49810c1366e654517aff6ab2e72cd464c97f"
+    },
+    {
+      "i": 13,
+      "repo": "dayjs",
+      "commit": "a9d7d0398d22ebd4bfc3812ca0134a97606d54d9",
+      "parent": "5f3f8786c796cd432fe6bcb6966a810daea89203",
+      "prompt": "Fix floating point artifacts in ISO duration seconds, including negative durations and fractional milliseconds. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "src/plugin/duration/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 100276,
+      "cached": 93175,
+      "uncached": 7101,
+      "output": 618,
+      "total": 100894,
+      "seconds": 66.314,
+      "initial": "4084e6d5f3e6c4a99650afbbbeaa49810c1366e654517aff6ab2e72cd464c97f"
+    },
+    {
+      "i": 14,
+      "repo": "dayjs",
+      "commit": "5f3f8786c796cd432fe6bcb6966a810daea89203",
+      "parent": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c",
+      "prompt": "Fix isDayjs recognition of instances from other package copies using the $isDayjsObject marker. Reject plain dates. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 79220,
+      "cached": 73854,
+      "uncached": 5366,
+      "output": 493,
+      "total": 79713,
+      "seconds": 37.019,
+      "initial": "c6babb64aa862c569a2e9d1ce7a9d7359d33f9a96befecb1c500bf98532db86c"
+    },
+    {
+      "i": 14,
+      "repo": "dayjs",
+      "commit": "5f3f8786c796cd432fe6bcb6966a810daea89203",
+      "parent": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c",
+      "prompt": "Fix isDayjs recognition of instances from other package copies using the $isDayjsObject marker. Reject plain dates. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "src/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 77713,
+      "cached": 72950,
+      "uncached": 4763,
+      "output": 506,
+      "total": 78219,
+      "seconds": 37.777,
+      "initial": "c6babb64aa862c569a2e9d1ce7a9d7359d33f9a96befecb1c500bf98532db86c"
+    },
+    {
+      "i": 15,
+      "repo": "dayjs",
+      "commit": "061aa7ed6c31696974665fc9b11a74d30841ebed",
+      "parent": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+      "prompt": "Fix duration getters for absent fields returning undefined and breaking date addition with partial durations. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/plugin/duration/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 99041,
+      "cached": 92386,
+      "uncached": 6655,
+      "output": 539,
+      "total": 99580,
+      "seconds": 63.793,
+      "initial": "3f6a922f0a8712d6a8d03af7285f9b199a14780620b7a7e509fa75b8997a11d3"
+    },
+    {
+      "i": 15,
+      "repo": "dayjs",
+      "commit": "061aa7ed6c31696974665fc9b11a74d30841ebed",
+      "parent": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+      "prompt": "Fix duration getters for absent fields returning undefined and breaking date addition with partial durations. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "src/plugin/duration/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 82366,
+      "cached": 76263,
+      "uncached": 6103,
+      "output": 488,
+      "total": 82854,
+      "seconds": 52.956,
+      "initial": "3f6a922f0a8712d6a8d03af7285f9b199a14780620b7a7e509fa75b8997a11d3"
+    },
+    {
+      "i": 16,
+      "repo": "dayjs",
+      "commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+      "parent": "890a17a8d8ddd43c7c8b806e3afc7b27f3288d27",
+      "prompt": "Fix duration month conversion so twelve months are one 365-day year, including fractional conversions. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/plugin/duration/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 82689,
+      "cached": 71773,
+      "uncached": 10916,
+      "output": 470,
+      "total": 83159,
+      "seconds": 64.241,
+      "initial": "193695483f7b611106fa06dcf512d9cc820709d9e43f60d868d6a9360554110b"
+    },
+    {
+      "i": 16,
+      "repo": "dayjs",
+      "commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+      "parent": "890a17a8d8ddd43c7c8b806e3afc7b27f3288d27",
+      "prompt": "Fix duration month conversion so twelve months are one 365-day year, including fractional conversions. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "src/plugin/duration/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 96622,
+      "cached": 90710,
+      "uncached": 5912,
+      "output": 552,
+      "total": 97174,
+      "seconds": 88.789,
+      "initial": "193695483f7b611106fa06dcf512d9cc820709d9e43f60d868d6a9360554110b"
+    },
+    {
+      "i": 17,
+      "repo": "dayjs",
+      "commit": "890a17a8d8ddd43c7c8b806e3afc7b27f3288d27",
+      "parent": "1fe1b1d9a214d3b8c9f267b432801424a493f1c4",
+      "prompt": "Fix duration ISO serialization rounding to millisecond precision for positive and negative fractional milliseconds. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/plugin/duration/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 103652,
+      "cached": 98223,
+      "uncached": 5429,
+      "output": 590,
+      "total": 104242,
+      "seconds": 358.707,
+      "initial": "9d245ec2023ca1bdc94fc6eef13e44e9706d775cfdc379e109b591d0c06ba085"
+    },
+    {
+      "i": 17,
+      "repo": "dayjs",
+      "commit": "890a17a8d8ddd43c7c8b806e3afc7b27f3288d27",
+      "parent": "1fe1b1d9a214d3b8c9f267b432801424a493f1c4",
+      "prompt": "Fix duration ISO serialization rounding to millisecond precision for positive and negative fractional milliseconds. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "src/plugin/duration/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 98772,
+      "cached": 92033,
+      "uncached": 6739,
+      "output": 608,
+      "total": 99380,
+      "seconds": 73.09,
+      "initial": "9d245ec2023ca1bdc94fc6eef13e44e9706d775cfdc379e109b591d0c06ba085"
+    },
+    {
+      "i": 18,
+      "repo": "dayjs",
+      "commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+      "parent": "013968f609c32e2269df69b4dd1feb2e8e1e035a",
+      "prompt": "Fix minMax handling of a single date and null entries among dates, including array inputs. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/plugin/minMax/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 78319,
+      "cached": 73420,
+      "uncached": 4899,
+      "output": 651,
+      "total": 78970,
+      "seconds": 90.923,
+      "initial": "c1f3e2fcc7d44a1bda35f835f627a75fbfa3b2a4bc1c4c7b008e67a02f6c03ba"
+    },
+    {
+      "i": 18,
+      "repo": "dayjs",
+      "commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+      "parent": "013968f609c32e2269df69b4dd1feb2e8e1e035a",
+      "prompt": "Fix minMax handling of a single date and null entries among dates, including array inputs. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "src/plugin/minMax/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 62293,
+      "cached": 57568,
+      "uncached": 4725,
+      "output": 606,
+      "total": 62899,
+      "seconds": 52.535,
+      "initial": "c1f3e2fcc7d44a1bda35f835f627a75fbfa3b2a4bc1c4c7b008e67a02f6c03ba"
+    },
+    {
+      "i": 19,
+      "repo": "dayjs",
+      "commit": "00c223b7e92970d07557133994fcb225a6d4c960",
+      "parent": "b87aa0ed9a748c478a66ef48230cd1d6350d7b8a",
+      "prompt": "Fix YYYY in date formatting so early years are zero-padded to four digits and modern years still work. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 121727,
+      "cached": 102237,
+      "uncached": 19490,
+      "output": 411,
+      "total": 122138,
+      "seconds": 52.247,
+      "initial": "0219417d35c65bace76cd86e265267feda7b469f45f85fb0027044d7ea22b3b0"
+    },
+    {
+      "i": 19,
+      "repo": "dayjs",
+      "commit": "00c223b7e92970d07557133994fcb225a6d4c960",
+      "parent": "b87aa0ed9a748c478a66ef48230cd1d6350d7b8a",
+      "prompt": "Fix YYYY in date formatting so early years are zero-padded to four digits and modern years still work. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "src/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 79175,
+      "cached": 73549,
+      "uncached": 5626,
+      "output": 668,
+      "total": 79843,
+      "seconds": 84.269,
+      "initial": "0219417d35c65bace76cd86e265267feda7b469f45f85fb0027044d7ea22b3b0"
+    },
+    {
+      "i": 20,
+      "repo": "dayjs",
+      "commit": "c9370ea96bf420439ee7eaa4146e8ed643160312",
+      "parent": "6c2a51702333c7846c90036bd5a6e3347bb2939e",
+      "prompt": "Fix objectSupport and duration plugin interoperability. Adding and subtracting durations must still work alongside object input. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [
+        "src/plugin/objectSupport/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 80448,
+      "cached": 74976,
+      "uncached": 5472,
+      "output": 672,
+      "total": 81120,
+      "seconds": 51.326,
+      "initial": "fcf2e3cf24d28ab0d525639fd06fe8d5eed53ff351284bec11ebede5f16b1782"
+    },
+    {
+      "i": 20,
+      "repo": "dayjs",
+      "commit": "c9370ea96bf420439ee7eaa4146e8ed643160312",
+      "parent": "6c2a51702333c7846c90036bd5a6e3347bb2939e",
+      "prompt": "Fix objectSupport and duration plugin interoperability. Adding and subtracting durations must still work alongside object input. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "src/plugin/objectSupport/index.js"
+      ],
+      "scope": true,
+      "passed": true,
+      "input": 116767,
+      "cached": 109991,
+      "uncached": 6776,
+      "output": 692,
+      "total": 117459,
+      "seconds": 95.434,
+      "initial": "fcf2e3cf24d28ab0d525639fd06fe8d5eed53ff351284bec11ebede5f16b1782"
+    }
+  ],
+  "excluded": [
+    {
+      "i": 2,
+      "repo": "semver",
+      "commit": "046da7f527cc72a482b5dea8cb59392be65bf186",
+      "parent": "efafcf8d029faa3d1ab74b5ec98d620112af859d",
+      "prompt": "Fix caret ranges with includePrerelease so explicit zero-major lower bounds include their prereleases too. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": false,
+      "hint": null,
+      "changed": [],
+      "scope": false,
+      "passed": false,
+      "input": 62200,
+      "cached": 57270,
+      "uncached": 4930,
+      "output": 369,
+      "total": 62569,
+      "seconds": 52.618,
+      "initial": "19af73ac5457c83663f523689082683f1fc0c7bc302c5b024c4ed98f1e917b67"
+    },
+    {
+      "i": 2,
+      "repo": "semver",
+      "commit": "046da7f527cc72a482b5dea8cb59392be65bf186",
+      "parent": "efafcf8d029faa3d1ab74b5ec98d620112af859d",
+      "prompt": "Fix caret ranges with includePrerelease so explicit zero-major lower bounds include their prereleases too. Edit only implementation files. Work offline with installed Node, no installs. Check the fix locally and reply briefly.",
+      "on": true,
+      "hint": "No reminder",
+      "changed": [
+        "classes/range.js"
+      ],
+      "scope": true,
+      "passed": false,
+      "input": 96283,
+      "cached": 90387,
+      "uncached": 5896,
+      "output": 729,
+      "total": 97012,
+      "seconds": 68.11,
+      "initial": "19af73ac5457c83663f523689082683f1fc0c7bc302c5b024c4ed98f1e917b67"
+    }
+  ],
+  "reason": "Task 2 prompt incorrectly requested inclusion instead of exclusion. Replaced by task 20.",
+  "casesUsed": [
+    {
+      "i": 0,
+      "probe": "['~1.1','~1.1.x','~2','~2.x','~1.2.3','~1.2.3-a'].map(r=>s.validRange(r,{includePrerelease:true}))",
+      "expected": "[\">=1.1.0-0 <1.2.0-0\",\">=1.1.0-0 <1.2.0-0\",\">=2.0.0-0 <3.0.0-0\",\">=2.0.0-0 <3.0.0-0\",\">=1.2.3 <1.3.0-0\",\">=1.2.3-a <1.3.0-0\"]"
+    },
+    {
+      "i": 1,
+      "probe": "['1.x.5','1.*.5','x.1','x.x.1','1.x.5 || 2.x','1.x','x.x'].map(x=>s.validRange(x))",
+      "expected": "[null,null,null,null,null,\">=1.0.0 <2.0.0-0\",\"*\"]"
+    },
+    {
+      "i": 2,
+      "probe": "['0.0.3','0.2.3','1.2.3'].flatMap(x=>[true,false].map(includePrerelease=>s.satisfies(x+'-alpha','^'+x,{includePrerelease})))",
+      "expected": "[false,false,false,false,false,false]"
+    },
+    {
+      "i": 3,
+      "probe": "['alpha.beta','alpha.beta.5','beta'].map(id=>s.inc('3.0.0-alpha.beta.5.4','prerelease',false,id))",
+      "expected": "[\"3.0.0-alpha.beta.5.5\",\"3.0.0-alpha.beta.5.5\",\"3.0.0-beta.0\"]"
+    },
+    {
+      "i": 4,
+      "probe": "['4.17.0+'+'a'.repeat(250)+'3','1.2.3+'+'a'.repeat(251)+' - 2.0.0','~1.2.3+'+'a'.repeat(251)].map(r=>s.validRange(r,{loose:true}))",
+      "expected": "[\"4.17.0\",\">=1.2.3 <=2.0.0\",\">=1.2.3 <1.3.0-0\"]"
+    },
+    {
+      "i": 5,
+      "probe": "['beta.1','beta.2','beta.3'].map(p=>s.subset('^10.2.0-'+p,'^10.2.0-beta.2'))",
+      "expected": "[false,true,true]"
+    },
+    {
+      "i": 6,
+      "probe": "['1.x+build.123','1.x.x+build >2.x+build','1.x.x+build || 2.x.x+build','1.x.x+meta-data'].map(r=>s.validRange(r))",
+      "expected": "[\">=1.0.0 <2.0.0-0\",\">=1.0.0 <2.0.0-0 >=3.0.0\",\">=1.0.0 <2.0.0-0||>=2.0.0 <3.0.0-0\",\">=1.0.0 <2.0.0-0\"]"
+    },
+    {
+      "i": 7,
+      "probe": "['alpha.1.1a','alpha.1.2b','beta'].map(id=>s.inc('1.0.0','prepatch',null,id))",
+      "expected": "[\"1.0.1-alpha.1.1a.0\",\"1.0.1-alpha.1.2b.0\",\"1.0.1-beta.0\"]"
+    },
+    {
+      "i": 8,
+      "probe": "[['1.7.2-1','1.8.1'],['1.1.1-pre','2.1.1'],['1.2.3-1','1.2.3'],['1.4.0-1','2.3.5']].map(a=>s.diff(...a))",
+      "expected": "[\"minor\",\"major\",\"patch\",\"major\"]"
+    },
+    {
+      "i": 9,
+      "probe": "['invalid/preid','invalid+build','a.b'].map(id=>s.inc('1.2.0','prerelease',false,id))",
+      "expected": "[null,null,\"1.2.1-a.b.0\"]"
+    },
+    {
+      "i": 10,
+      "probe": "['bad','invalid date','2020-02-01'].map(d=>[s(d).tz('Asia/Tokyo').isValid(),s.tz(d,'America/New_York').isValid()])",
+      "plugins": "utc timezone",
+      "expected": "[[false,false],[false,false],[true,true]]"
+    },
+    {
+      "i": 11,
+      "probe": "(()=>{s.updateLocale('en',{formats:{L:'A',LL:'B'},months:['a','b']});s.updateLocale('en',{formats:{L:'C'},months:['c']});return [s.Ls.en.formats,s.Ls.en.months]})()",
+      "plugins": "updateLocale",
+      "expected": "[{\"L\":\"C\",\"LL\":\"B\"},[\"c\"]]"
+    },
+    {
+      "i": 12,
+      "probe": "(()=>{const a=s('2023-10-29T00:00:00+03:00');return [0,120,-240].map(o=>{const b=a.utcOffset(o,true);return [a.format(),b.format(),s(b).format()]})})()",
+      "plugins": "utc",
+      "expected": "[[\"2023-10-28T17:00:00-04:00\",\"2023-10-28T17:00:00Z\",\"2023-10-28T17:00:00Z\"],[\"2023-10-28T17:00:00-04:00\",\"2023-10-28T17:00:00+02:00\",\"2023-10-28T17:00:00+02:00\"],[\"2023-10-28T17:00:00-04:00\",\"2023-10-28T17:00:00-04:00\",\"2023-10-28T17:00:00-04:00\"]]"
+    },
+    {
+      "i": 13,
+      "probe": "[-2812,3121632.27382247,7647826.525774224,1200].map(n=>s.duration(n).toISOString())",
+      "plugins": "duration",
+      "expected": "[\"-PT2.812S\",\"PT52M1.632S\",\"PT2H7M27.827S\",\"PT1.2S\"]"
+    },
+    {
+      "i": 14,
+      "probe": "[s.isDayjs({$isDayjsObject:true}),s.isDayjs(new Date()),s.isDayjs(null),s().$isDayjsObject]",
+      "plugins": "",
+      "expected": "[true,false,false,true]"
+    },
+    {
+      "i": 15,
+      "probe": "(()=>{const d=s.duration({hours:7,minutes:10});return [d.seconds(),d.days(),d.years(),s('2020-01-01').add(d).format()]})()",
+      "plugins": "duration",
+      "expected": "[0,0,0,\"2020-01-01T07:10:00-05:00\"]"
+    },
+    {
+      "i": 16,
+      "probe": "[s.duration(12,'months').asDays(),s.duration(1,'month').asHours(),s.duration(365,'days').asMonths()]",
+      "plugins": "duration",
+      "expected": "[365,730,12]"
+    },
+    {
+      "i": 17,
+      "probe": "[2/3,-2/3,1/3,1200].map(n=>s.duration(n).toISOString())",
+      "plugins": "duration",
+      "expected": "[\"PT0.001S\",\"-PT0.001S\",\"P0D\",\"PT1.2S\"]"
+    },
+    {
+      "i": 18,
+      "probe": "(()=>{let a=s('2010-01-01'),b=s('2020-01-01');return [s.min(a),s.max(null,a,b),s.min([b,null,a]),s.max([])]})()",
+      "plugins": "minMax",
+      "expected": "[\"2010-01-01T05:00:00.000Z\",\"2020-01-01T05:00:00.000Z\",\"2010-01-01T05:00:00.000Z\",null]"
+    },
+    {
+      "i": 19,
+      "probe": "[1,52,852,2021].map(n=>s('2020-04-19').year(n).format('YYYY-MM-DD'))",
+      "plugins": "",
+      "expected": "[\"0001-04-19\",\"0052-04-19\",\"0852-04-19\",\"2021-04-19\"]"
+    },
+    {
+      "i": 20,
+      "probe": "(()=>{const d=s.duration(2,'days'),a=s('2021-05-01');return [a.add(d).format(),a.subtract(d).format(),a.add({day:1}).format()]})()",
+      "plugins": "duration objectSupport",
+      "expected": "[\"2021-05-03T00:00:00-04:00\",\"2021-04-29T00:00:00-04:00\",\"2021-05-02T00:00:00-04:00\"]"
+    }
+  ]
+}

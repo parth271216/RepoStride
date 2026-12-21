@@ -1,0 +1,11 @@
+node_modules/
+.repostride/
+*.tgz
+*.local.html
+*.local.json
+*.jsonl
+.env*
+.DS_Store
+bench/private/
+*.gguf
+*.gguf.*

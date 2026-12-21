@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "name": "shipping",
+      "on": true,
+      "passed": true,
+      "hint": "RepoStride · Try prior steps first: edit shipping.js → node --test shipping.test.cjs"
+    },
+    {
+      "name": "shipping",
+      "on": false,
+      "passed": true,
+      "hint": null
+    },
+    {
+      "name": "discount",
+      "on": false,
+      "passed": true,
+      "hint": null
+    },
+    {
+      "name": "discount",
+      "on": true,
+      "passed": true,
+      "hint": "RepoStride · Try prior steps first: edit discount.js → node --test discount.test.cjs"
+    },
+    {
+      "name": "expiry",
+      "on": true,
+      "passed": true,
+      "hint": "RepoStride · Try prior steps first: edit expiry.js → node --test expiry.test.cjs"
+    },
+    {
+      "name": "expiry",
+      "on": false,
+      "passed": true,
+      "hint": null
+    }
+  ],
+  "tasks": 3,
+  "lowerTotal": 3,
+  "fewerCommands": 3,
+  "fewerSearches": 3,
+  "totalReductionPct": 36.45,
+  "uncachedPlusOutputReductionPct": 32.57,
+  "scope": "Recorded usage and shell commands. Search counts are heuristic. Verify equivalent tasks and passing checks separately. Negative means more usage.",
+  "pairs": [
+    {
+      "baseline": {
+        "turns": 1,
+        "commands": 3,
+        "searches": 1,
+        "input": 60739,
+        "cached": 53156,
+        "output": 266,
+        "total": 61005,
+        "uncachedPlusOutput": 7849
+      },
+      "repostride": {
+        "turns": 1,
+        "commands": 2,
+        "searches": 0,
+        "input": 46368,
+        "cached": 42641,
+        "output": 191,
+        "total": 46559,
+        "uncachedPlusOutput": 3918
+      },
+      "totalReductionPct": 23.68,
+      "uncachedPlusOutputReductionPct": 50.08
+    },
+    {
+      "baseline": {
+        "turns": 1,
+        "commands": 3,
+        "searches": 1,
+        "input": 78085,
+        "cached": 74033,
+        "output": 294,
+        "total": 78379,
+        "uncachedPlusOutput": 4346
+      },
+      "repostride": {
+        "turns": 1,
+        "commands": 2,
+        "searches": 0,
+        "input": 44921,
+        "cached": 41681,
+        "output": 191,
+        "total": 45112,
+        "uncachedPlusOutput": 3431
+      },
+      "totalReductionPct": 42.44,
+      "uncachedPlusOutputReductionPct": 21.05
+    },
+    {
+      "baseline": {
+        "turns": 1,
+        "commands": 3,
+        "searches": 1,
+        "input": 75584,
+        "cached": 72089,
+        "output": 287,
+        "total": 75871,
+        "uncachedPlusOutput": 3782
+      },
+      "repostride": {
+        "turns": 1,
+        "commands": 2,
+        "searches": 0,
+        "input": 44946,
+        "cached": 41697,
+        "output": 175,
+        "total": 45121,
+        "uncachedPlusOutput": 3424
+      },
+      "totalReductionPct": 40.53,
+      "uncachedPlusOutputReductionPct": 9.47
+    }
+  ]
+}

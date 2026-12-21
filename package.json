@@ -1,0 +1,41 @@
+{
+  "name": "repostride",
+  "version": "10.2.0-beta.2",
+  "description": "Local workflow memory for coding agents. Find past checks in Claude Code and Codex history and reduce repeated output.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "repostride": "bin/repostride.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs/GUIDE.md",
+    "LICENSE",
+    "BENCHMARKS.md"
+  ],
+  "keywords": [
+    "codex",
+    "claude-code",
+    "agent-memory",
+    "developer-tools",
+    "terminal",
+    "token-optimization"
+  ],
+  "scripts": {
+    "start": "node bin/repostride.mjs tour",
+    "test": "node --test test/repostride.test.mjs test/integration.test.mjs test/v2.test.mjs test/v4.test.mjs test/v5.test.mjs test/v6.test.mjs test/v7.test.mjs test/v71.test.mjs test/v72.test.mjs test/v73.test.mjs test/shared.test.mjs test/v74.test.mjs test/v8.test.mjs test/v9.test.mjs test/v10.test.mjs test/v101.test.mjs test/repeat.test.mjs",
+    "benchmark:skills": "node bench/skills.mjs",
+    "benchmark:history": "node bench/history10.mjs",
+    "benchmark:output": "node bench/output9.mjs",
+    "benchmark:first": "node bench/first.mjs",
+    "demo": "node bin/repostride.mjs ui --demo",
+    "benchmark": "node bench/pilot.mjs",
+    "benchmark:stress": "node bench/stress.mjs",
+    "benchmark:contrast": "node bench/contrast.mjs",
+    "benchmark:routing": "node bench/routing.mjs"
+  }
+}

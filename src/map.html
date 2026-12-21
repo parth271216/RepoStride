@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoStride · Workflow map</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f7f4;color:#162e2b;margin:0;font:15px/1.5 system-ui,sans-serif}
+header,main{padding:0 4vw}header,.bar,.brand,.meta{display:flex;align-items:center;gap:14px}header,.bar{justify-content:space-between}
+header{height:74px;border-bottom:1px solid #d9dfda;background:white}
+.brand{font-size:22px;font-weight:720;letter-spacing:-1px}.mark{background:#123d33;color:#c4fe8c;border-radius:10px;padding:5px 12px}
+small,.eyebrow,.tag,.status{font:600 11px/1.6 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:#506b63}
+.status:before{content:"";display:inline-block;background:#15986a;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.off:before{background:#c95c32}main{max-width:1600px;margin:auto}.bar{padding:30px 0 20px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,3vw,38px);font-weight:630;letter-spacing:-1.5px}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.6px;margin:10px 0;overflow-wrap:anywhere}
+input{min-width:260px;border-radius:10px;border:1px solid #c8d4ce;padding:12px 16px;font:inherit}
+.meta{gap:24px;flex-wrap:wrap;font-size:14px;color:#49655c;margin-bottom:18px}
+.panel{border:1px solid #d5ded7;border-radius:18px;background:white;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 308px}
+#surface{position:relative;overflow:auto;height:clamp(440px,61vh,840px);background:radial-gradient(#cbd9d0 1px,transparent 1px) 0 0/20px 20px,#f0f4ef}
+#board{position:relative;min-width:100%;min-height:100%}svg{position:absolute;inset:0;pointer-events:none}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #b9cbc1;background:white;color:inherit}
+.node{position:absolute;text-align:left;width:184px;height:78px;padding:11px 14px;box-shadow:0 4px 7px #223d3010}
+.node b,.node span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.node b{font-size:15px}.node span{font-size:12px;margin-top:6px;color:#57736a}
+.node:hover,.neighbor{border:2px solid #328c68}.selected{background:#143f35;border-color:#143f35;color:white;box-shadow:0 0 0 4px #b4ed90}
+.selected span{color:#d1f5bb}.dim{opacity:.5}.dim:hover{opacity:1}
+aside{padding:25px;border-left:1px solid #d5ded7;overflow-wrap:anywhere}
+.tag{display:inline-block;background:#e3f3e6;color:#225c42;padding:3px 9px;border-radius:6px}
+.eyebrow{margin:24px 0 6px}aside p,footer{font-size:14px;color:#506b63}code{display:block;font-size:13px;line-height:1.7;background:#f3f6f2;padding:8px;border-radius:6px;margin:4px 0}
+footer{padding:16px 0 26px}.remove{margin-top:24px;color:#a93a27;padding:8px 12px;border-color:#e2cfc7}.remove:hover{background:#fff2ef}
+.empty{padding:40px;max-width:470px}
+.route{display:block;width:calc(100% - 36px);margin:12px 18px;padding:14px 18px;text-align:left;overflow-wrap:anywhere}
+.route span{display:block;margin-top:4px;font-size:13px;color:#506b63}
+.route.selected span{color:#d1f5bb}
+#switch{padding:11px 16px}#switch[hidden]{display:none}
+@media(max-width:800px){.panel{display:block}#surface{height:390px}aside{border:0;border-top:1px solid #d5ded7}.meta{gap:14px}input{width:100%;min-width:0}header{height:60px}}
+</style>
+<style>
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+#metrics div{padding:14px;background:#153d32;color:#d2ebdc;border-radius:12px;font-size:13px}
+#metrics b{display:block;font-size:22px;color:#c4fe8c}
+#source{font-size:13px;color:#456356;margin-bottom:12px}
+#preview{margin:14px 0}#preview input{width:min(65%,640px)}#preview button,aside button{padding:10px 14px;margin:6px 6px 0 0}
+#answer{white-space:pre-wrap;display:block;color:#235949;overflow-wrap:anywhere}
+</style>
+<header><div class="brand"><span class="mark">R</span> RepoStride</div><span class="status" id="status" role="status">Connecting</span></header>
+<main>
+<div class="bar"><div><small id="scope">Local memory</small><h1 id="heading">Workflow map</h1></div>
+<button id="switch" hidden>Explore test links</button>
+<input type="search" placeholder="Search files or workflows" id="search" aria-label="Search files or workflows"></div>
+<div id="source"></div><div id="metrics"></div><div class="meta" id="counts"></div>
+<details id="past" hidden style="margin:14px 0">
+<summary id="pastTitle" style="cursor:pointer"></summary>
+<p>Imported steps are suggestions. Tests have not been rerun on this checkout.</p>
+<div id="pastList" style="max-height:240px;overflow:auto"></div>
+</details>
+<form id="preview" hidden><input id="task" aria-label="Preview a task" maxlength="4096" placeholder="What would your agent see?" required>
+<button>Preview hint</button><output id="answer" aria-live="polite"></output></form>
+<div class="panel"><div id="surface"><div id="board"></div></div><aside id="detail"></aside></div>
+<footer id="note"></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const add=(parent,tag,text,cls='')=>{
+  const node=document.createElement(tag);node.textContent=text;node.className=cls;parent.append(node);return node;
+};
+const title=r=>r.label||r.writes[0]||r.command;
+let data,selection,last,loading=false,showProject,route;
+$('preview').onsubmit=async event=>{
+  event.preventDefault();
+  const input=$('task').value;
+  $('answer').textContent='Checking local memory…';
+  try{
+    const response=await fetch('preview',{method:'POST',headers:{'X-RepoStride':location.pathname.split('/')[1]},body:input});
+    if(!response.ok)throw Error();
+    const result=await response.json();
+    $('answer').textContent=(result.ctx||'No reminder')+'\n'+(result.reason||result.match||'')+
+      (result.ctx?' · ~'+result.estimatedHint+' tokens':'');
+  }catch{$('answer').textContent='Preview unavailable. Check the local server.'}
+};
+$('switch').onclick=()=>{showProject=!showProject;selection=route=null;draw()};
+function draw(){
+  if(!data)return;
+  const m=data.efficiency;
+  $('preview').hidden=data.demo;
+  $('metrics').replaceChildren();
+  for(const [label,value] of [['Ready workflows',data.items.filter(r=>r.state==='ready').length],
+    ['Past routines with 2+ sessions',data.routines.filter(r=>r.support>=2).length],
+    ['Metered turns',m.turns],['Cached input',m.turns?m.cached:'—'],['Output tokens',m.turns?m.output:'—']]){
+    add(add($('metrics'),'div',label),'b',value.toLocaleString());
+  }
+  $('source').textContent=data.demo?'Illustrative demo metrics':'Recorded project activity · Token counts cover metered turns only. Net bytes reflect output reductions minus hint bytes.';
+  for(const [label,value] of [['Total tokens',m.turns?m.total:'—'],['Uncached input',m.turns?m.uncached:'—'],['Hints',m.hints],['Suggested checks used¹',m.checks],['Failure loops',m.loops],['Net bytes removed',m.netBytes]]){
+    add(add($('metrics'),'div',label.replace('¹','')),'b',value.toLocaleString());
+  }
+  const board=$('board'),detail=$('detail'),counts=$('counts');
+  board.replaceChildren();detail.replaceChildren();counts.replaceChildren();
+  const q=$('search').value.toLowerCase().trim();
+  $('past').hidden=!data.routines.length;
+  $('pastList').replaceChildren();
+  const past=data.routines.filter(r=>JSON.stringify(r.steps).toLowerCase().includes(q));
+  $('pastTitle').textContent='Past workflows · '+past.length+' matching · Review';
+  for(const r of past){
+    const route=r.steps.map(s=>s.command||s.action+' '+s.file).join(' → ');
+    add($('pastList'),'code',r.support+' session'+(r.support===1?'':'s')+' · '+route);
+  }
+  if(data.topics.length)add(counts,'span','Approved topics · '+data.topics.join(', '));
+  if(data.templates.length)add(counts,'span',data.templates.length+' reusable patterns');
+  const p=data.project;
+  if(showProject===undefined)showProject=!!p&&!data.items.length;
+  $('switch').hidden=!p;
+  $('switch').textContent=showProject?'View workflows':'Explore test links';
+  $('scope').textContent=data.demo?'Demo project / Sample data':'Current project / Local only';
+  if(p&&showProject){
+    $('heading').textContent='Project test links';
+    $('note').textContent='Local snapshot from '+new Date(p.time).toLocaleString()+'. Run repostride setup to rebuild it.';
+    board.style.width=board.style.height='auto';
+    const hits=p.links.filter(r=>[r.source,r.test,...r.evidence].join(' ').toLowerCase().includes(q));
+    for(const s of [p.files+' files',p.tests+' tests',hits.length+' links',p.partial?'Partial scan':'Unverified candidates'])add(counts,'span',s);
+    if(!hits.length){add(board,'p',q?'No matching links.':'No supported source and test pairs found.','empty');return}
+    const visible=hits.slice(0,100);
+    if(!visible.includes(route))route=visible[0];
+    for(const r of visible){
+      const b=add(board,'button',r.source+' → '+r.test,'route'+(route===r?' selected':''));
+      add(b,'span',r.evidence.join(' · '));
+      b.onclick=()=>{route=r;draw();board.querySelector('.selected').focus({preventScroll:true})};
+    }
+    if(hits.length>100)add(board,'p','Showing 100 links. Search to narrow the list.','empty');
+    add(detail,'span','Unverified','tag');add(detail,'h2',route.source);
+    add(detail,'div','Related test','eyebrow');add(detail,'code',route.test);
+    add(detail,'div','Evidence','eyebrow');add(detail,'p',route.evidence.join(' · '));
+    if(route.history)add(detail,'p',route.history+' commits changed both files.');
+    add(detail,'div','Preview offline','eyebrow');add(detail,'code','repostride decide "Fix '+route.source+'"');
+    add(detail,'p','These links help find tests. They do not establish a passing workflow.');
+    return;
+  }
+  $('heading').textContent='Workflow map';
+  $('note').textContent='Solid lines show file dependencies. Dashed lines show checks seen in sequence. Select a workflow to review the evidence.';
+  const rows=data.items.filter(r=>[title(r),r.command,...r.writes,...r.reads,...r.dependencies].join(' ').toLowerCase().includes(q));
+  const ids=new Set(rows.map(x=>x.id)),sequences=data.sequences.filter(e=>ids.has(e.from)&&ids.has(e.to));
+  const deps=data.edges.filter(e=>ids.has(e.from)&&ids.has(e.to));
+  const edges=[...deps,...sequences.filter(e=>!deps.some(d=>e.from===d.from&&e.to===d.to))];
+  add(counts,'span',rows.length+' workflows');add(counts,'span',rows.filter(r=>r.state==='ready').length+' ready');
+  add(counts,'span',deps.length+' dependencies');
+  add(counts,'span',sequences.length+' repeated sequences');
+  if(data.uncached!==null)add(counts,'span',data.uncached.toLocaleString()+' uncached input tokens used');
+  if(!rows.length){
+    board.style.width=board.style.height='auto';
+    add(board,'p',q?'No matches. Try a shorter search.':data.demo?'No sample workflows left. Restart the demo to reset.':'No workflows yet. Run a coding task with RepoStride, edit a file and pass a targeted check.', 'empty');
+    return;
+  }
+  const selected=rows.find(r=>r.id===selection)||rows.find(r=>r.label==='Checkout')||rows[0];
+  selection=selected.id;
+  const neighbors=new Set(edges.filter(e=>[e.from,e.to].includes(selection)).flatMap(e=>[e.from,e.to]));
+  const pos=new Map(),levels=new Map(),cols=[];
+  for(let n=0;n<5;n++)for(const e of edges)levels.set(e.to,Math.min(5,Math.max(levels.get(e.to)||0,(levels.get(e.from)||0)+1)));
+  for(const r of rows){
+    let col=levels.get(r.id)||0;
+    if(!edges.length)col=pos.size%Math.max(1,Math.floor(($('surface').clientWidth-24)/222));
+    (cols[col]??=[]).push(r);
+  }
+  const height=Math.max($('surface').clientHeight,Math.max(...Array.from(cols,c=>c?.length||0))*110+48);
+  const width=cols.length*230+18;
+  board.style.height=height+'px';board.style.width=width+'px';
+  cols.forEach((col,x)=>col.forEach((r,i)=>pos.set(r.id,{x:30+x*230,y:height/2+(i-(col.length-1)/2)*110-39})));
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('width',width);svg.setAttribute('height',height);board.append(svg);
+  for(const e of edges){
+    const a=pos.get(e.from),b=pos.get(e.to),x=a.x+184,y=a.y+39,z=b.x,t=b.y+39;
+    const line=document.createElementNS(svg.namespaceURI,'path');
+    if(e.kind==='observed')line.setAttribute('stroke-dasharray','5 4');
+    const lane=Math.max(13,Math.min(y,t)-54);
+    const path=z-x>230||z<x
+      ?'M'+x+' '+y+' H'+(x+17)+' V'+lane+' H'+(z-17)+' V'+t+' H'+z
+      :'M'+x+' '+y+' C'+(x+32)+' '+y+' '+(z-32)+' '+t+' '+z+' '+t;
+    line.setAttribute('d',path+' m-7 -4 l7 4 -7 4');
+    line.setAttribute('stroke',[e.from,e.to].includes(selection)?'#218353':'#a5bab1');line.setAttribute('fill','none');line.setAttribute('stroke-width','2');svg.append(line);
+  }
+  for(const r of rows){
+    const p=pos.get(r.id),active=r.id===selection;
+    const b=add(board,'button','','node '+(active?'selected':neighbors.has(r.id)?'neighbor':edges.length?'dim':''));
+    b.style.left=p.x+'px';b.style.top=p.y+'px';b.setAttribute('aria-pressed',active);
+    add(b,'b',title(r));add(b,'span',r.state+' · '+r.support+(r.support===1?' session':' sessions'));
+    b.onclick=()=>{selection=r.id;draw();board.querySelector('.selected').focus({preventScroll:true})};
+  }
+  add(detail,'span',selected.state,'tag');add(detail,'h2',title(selected));add(detail,'p',selected.support+' recorded session'+(selected.support===1?'':'s'));
+  const info=selected.info;
+  for(const group of data.alternatives.filter(g=>g.ids.includes(selected.id))){
+    add(detail,'div','Steps that varied · review','eyebrow');
+    for(const x of group.varying)add(detail,'code',x.step.action+' '+x.step.file+' · '+x.ids.length+'/'+group.ids.length+' routes');
+  }
+  add(detail,'div','Confidence score · '+info.confidence+' / 100','eyebrow');
+  if(info.history.length)add(detail,'p','Recent outcomes · '+info.history.join(' → '));
+  if(info.recovery){add(detail,'div','Earlier failure','eyebrow');add(detail,'code',info.recovery)}
+  for(const pattern of data.templates.filter(p=>p.examples.some(e=>e.id===selected.id))){
+    add(detail,'div','Pattern · '+pattern.examples.length+' modules','eyebrow');
+    add(detail,'code',pattern.data.check);
+    add(detail,'code','repostride patterns '+pattern.id+' MODULE');
+  }
+  if(!data.demo){
+    const action=selected.state==='muted'?'enable':'mute';
+    const button=add(detail,'button',action==='mute'?'Mute workflow':'Enable workflow');
+    button.onclick=async()=>{
+      const res=await fetch('item/'+selected.id+'/'+action,{method:'POST',headers:{'X-RepoStride':location.pathname.split('/')[1]}});
+      if(!res.ok)return alert('Could not update memory.');
+      last=null;await refresh();
+    };
+  }
+  for(const e of sequences.filter(e=>e.from===selection||e.to===selection)){
+    const next=e.from===selection;
+    add(detail,'div',(next?'Followed by':'Usually after')+' · '+e.support+' sessions','eyebrow');
+    add(detail,'code',rows.find(r=>r.id===(next?e.to:e.from)).command);
+  }
+  for(const p of data.prefixes.filter(p=>p.ids.includes(selection))){
+    add(detail,'div','Shared start · '+p.ids.length+' workflows','eyebrow');
+    add(detail,'code',p.steps.map(s=>s.action+' '+s.file).join(' → '));
+  }
+  for(const [label,items] of [['Required inputs',info.requires||selected.reads],['Recorded changes',info.changed||selected.writes],['Verification',[selected.command]]]){
+    if(items.length)add(detail,'div',label,'eyebrow');
+    for(const item of items)add(detail,'code',item);
+  }
+  const del=add(detail,'button','Delete workflow','remove');
+  del.onclick=async()=>{
+    if(!confirm('Delete '+title(selected)+' from '+(data.demo?'this demo':'local memory')+'?'))return;
+    try{
+      const res=await fetch('item/'+selected.id,{method:'DELETE',headers:{'X-RepoStride':location.pathname.split('/')[1]}});
+      if(!res.ok)throw Error();last=null;await refresh();
+    }catch{alert('Could not delete. Check your local server.')}
+  };
+}
+async function refresh(){
+  if(loading)return;loading=true;
+  try{
+    const res=await fetch('map');if(!res.ok)throw Error();
+    const text=await res.text();
+    if(text!==last){data=JSON.parse(text);draw();last=text}
+    $('status').textContent='Live · Local';$('status').className='status';
+  }catch{$('status').textContent='Disconnected';$('status').className='status off'}
+  finally{loading=false}
+}
+$('search').oninput=draw;window.onresize=draw;refresh();setInterval(refresh,3000);
+</script>
+</html>

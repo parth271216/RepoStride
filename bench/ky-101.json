@@ -1,0 +1,303 @@
+{
+  "scanned": 60,
+  "skipped": 30,
+  "noise": 2,
+  "usable": 30,
+  "partial": false,
+  "graph": {
+    "nodes": 99,
+    "edges": 70,
+    "hubs": 29
+  },
+  "indexed": {
+    "correct": 8,
+    "total": 16
+  },
+  "exact": {
+    "correct": 0,
+    "total": 16
+  },
+  "short": {
+    "correct": 0,
+    "total": 16
+  },
+  "silence": {
+    "correct": 6,
+    "total": 6
+  },
+  "cap": {
+    "within": 38,
+    "total": 38,
+    "max": 0
+  },
+  "medianMs": 68.15,
+  "p95Ms": 395.47,
+  "rows": [
+    {
+      "mode": "exact",
+      "prompt": "Fix source/core/Ky.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix Ky",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/core/constants.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix constants",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/core/retry-timing.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix retry-timing",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/index.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/types/ResponsePromise.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix ResponsePromise",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/types/options.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix options",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/types/retry.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix retry",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/utils/body.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix body",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/utils/is.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix is",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/utils/merge.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix merge",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/utils/normalize.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix normalize",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/utils/options.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix options",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix source/utils/timeout.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix timeout",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix test-d/fetch-extensions.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix fetch-extensions",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix test-d/fetch-request.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix fetch-request",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix test-d/response-promise.ts",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix response-promise",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "silence",
+      "prompt": "Fix aquaponics",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "silence",
+      "prompt": "Repair neutron spectra",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "silence",
+      "prompt": "Fix lunar landing",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "silence",
+      "prompt": "Update kumquat harvest",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "silence",
+      "prompt": "Fix violins",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "silence",
+      "prompt": "Debug wind turbines",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    }
+  ]
+}

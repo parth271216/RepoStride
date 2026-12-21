@@ -1,0 +1,387 @@
+{
+  "scanned": 60,
+  "skipped": 55,
+  "noise": 29,
+  "usable": 5,
+  "partial": false,
+  "graph": {
+    "nodes": 142,
+    "edges": 64,
+    "hubs": 21
+  },
+  "indexed": {
+    "correct": 21,
+    "total": 22
+  },
+  "exact": {
+    "correct": 1,
+    "total": 22
+  },
+  "short": {
+    "correct": 1,
+    "total": 22
+  },
+  "silence": {
+    "correct": 6,
+    "total": 6
+  },
+  "cap": {
+    "within": 50,
+    "total": 50,
+    "max": 14
+  },
+  "medianMs": 62.09,
+  "p95Ms": 478.43,
+  "rows": [
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/auth/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/content-negotiation/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/cookie-sessions/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/cookies/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/downloads/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/ejs/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/error-pages/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/error/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/hello-world/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/markdown/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/multi-router/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/mvc/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/params/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/resource/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/route-map/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/route-separation/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/vhost/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix examples/web-service/index.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix index",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix lib/request.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix request",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix lib/response.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix response",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix lib/utils.js",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix utils",
+      "ok": false,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "exact",
+      "prompt": "Fix lib/view.js",
+      "ok": true,
+      "suggested": "test/view.js",
+      "tokens": 13
+    },
+    {
+      "mode": "short",
+      "prompt": "Fix view",
+      "ok": true,
+      "suggested": "test/view.js",
+      "tokens": 14
+    },
+    {
+      "mode": "silence",
+      "prompt": "Fix aquaponics",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "silence",
+      "prompt": "Repair neutron spectra",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "silence",
+      "prompt": "Fix lunar landing",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "silence",
+      "prompt": "Update kumquat harvest",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "silence",
+      "prompt": "Fix violins",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    },
+    {
+      "mode": "silence",
+      "prompt": "Debug wind turbines",
+      "ok": true,
+      "suggested": null,
+      "tokens": 0
+    }
+  ]
+}
