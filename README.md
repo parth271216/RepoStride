@@ -34,6 +34,37 @@ Open the printed local link to see your workflows, past tests and recorded token
 
 **Privacy** — By default, start reads recent local Claude Code and Codex logs for this project and stores an index under `.repostride/`. Keep that folder private. Starting the dashboard does not activate agent hooks. The new name uses a separate data folder. Old Reflex settings and memory are not migrated automatically.
 
+## Agent compatibility
+
+| Client | What works |
+|---|---|
+| Claude Code and Codex | Built-in project hooks and local session history discovery. [Set up hooks](docs/GUIDE.md). |
+| Other clients with local stdio MCP support | Request a workflow or plan from an initialized project. MCP alone does not record new workflows or import the client's history. |
+
+We haven't verified Cursor, Windsurf, Gemini CLI, GitHub Copilot, Cline or Antigravity individually. If your client can launch a local MCP server, try the configuration below.
+
+<details>
+<summary>Connect a local MCP client</summary>
+
+After installing the CLI, run `repostride init` in your trusted project. Use `repostride init --no-history` to skip local chat discovery.
+
+In the client's MCP settings, choose **stdio**, set the command to `repostride`, and supply two separate arguments, `mcp` and the absolute project path. For example, a client that accepts an `mcpServers` object might use this configuration:
+
+```json
+{
+  "mcpServers": {
+    "repostride": {
+      "command": "repostride",
+      "args": ["mcp", "/absolute/path/to/project"]
+    }
+  }
+}
+```
+
+Replace the example path. Check that the client lists `repostride_recall` and `repostride_plan`. A lookup can return an empty result when evidence is weak. Your client may send returned paths or commands to its model provider.
+
+</details>
+
 ## Use it in a project
 
 Preview a suggestion for a file in your project. The second command starts Codex with permission to edit the workspace and uses your ordinary provider account.
