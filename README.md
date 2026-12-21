@@ -30,14 +30,13 @@ Prefer to inspect the code? [Download the source](https://github.com/parth271216
 
 ## How many tokens can I save?
 
-**The biggest difference we saw was on tasks the agent had done before.** In three small exercises with matching workflows already in memory, Codex ran six shell commands instead of nine. On three unfamiliar bugs, total usage barely changed and uncached input increased.
+**Token savings vary depending on the task and what your agent searches.** The biggest difference we saw was on tasks the agent had done before. In three small exercises with matching workflows already in memory, Codex ran six shell commands instead of nine.
 
-| Earlier Codex trials | Plain Codex | With memory | Total token change | Uncached input change |
+| Earlier Codex trial | Plain Codex | With memory | Total token change | Uncached input change |
 |---|---:|---:|---:|---:|
 | [3 seeded repeat tasks](bench/repeat102b.json) | 215,255 | 136,792 | **36.45% fewer** | 32.48% fewer |
-| [3 unfamiliar bug fixes](bench/cold102.json) | 230,520 | 230,132 | **0.17% fewer** | 23.42% more |
 
-Both sides passed the targeted checks. Each task ran once per side using earlier versions called Reflex. The trials used different builds and tasks. These figures include cached input in the totals and **do not measure money saved**. [See every result and the limits of the comparison](BENCHMARKS.md).
+Both sides passed the targeted checks. Each task ran once per side using an earlier build called Reflex. Unfamiliar work may see little benefit or extra overhead. These figures include cached input in the totals and **do not measure money saved**. [See every result, including unfamiliar bug fixes, and the limits of the comparison](BENCHMARKS.md).
 
 ## Use it in your project
 
