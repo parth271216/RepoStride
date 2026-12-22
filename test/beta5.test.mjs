@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {version} from '../src/version.mjs';
 import {configure,verify} from '../src/setup.mjs';
 import {recorder} from '../src/codex.mjs';
-import {decision} from '../src/library.mjs';
+import {decision,intentAllowed} from '../src/library.mjs';
 import {available} from '../src/engine.mjs';
 
 function project(t){
@@ -103,4 +103,17 @@ test('hook workspace recognizes aliases but never sibling projects',t=>{
   assert.ok(hookWorkspace({cwd:alias},target));
   assert.ok(!hookWorkspace({cwd:root},target));
   assert.ok(!hookWorkspace({cwd:'target'},target));
+});
+
+test('shipping reminders distinguish questions and scope from explicit restrictions',t=>{
+  const root=project(t);seed(root);
+  for(const prompt of ["Fix shipping.js, it's not calculating tax","Update postage without changing the API",
+    "Why is postage wrong? Fix shipping","Update postage only","Update postage, don't change docs"]){
+    assert.ok(intentAllowed(prompt),prompt);
+    assert.ok(decision(root,prompt,available).ctx,prompt);
+  }
+  for(const prompt of ["Fix shipping without tests","Do not run tests on shipping.js","Why does shipping.js work this way?"]){
+    assert.equal(intentAllowed(prompt),false,prompt);
+    assert.ok(!decision(root,prompt,available).ctx,prompt);
+  }
 });

@@ -1,3 +1,4 @@
+import {randomUUID} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {categories,tools,modules,digest,parseLog,hookEvent} from './events.mjs';
@@ -280,7 +281,7 @@ export function hook(row,cwd,client='manual',evaluated){
     if(event.procedure)event.procedure.request=request(cwd,row);
     const session=digest(String(row.session_id));
     event.turn=Date.now();
-    const id=digest(session+':'+(row.tool_use_id||JSON.stringify(event)));
+    const id=digest(session+':'+(row.tool_use_id||randomUUID()));
     if(!remember(cwd,[{id,session,events:[event]}]))return {};
     capture(cwd,row,event.procedure,event.category==='success');
     try{

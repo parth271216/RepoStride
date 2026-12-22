@@ -768,7 +768,7 @@ export function stripFileScope(text,counts=[]){
 }
 // Strip only a trailing constraint on edits, never a restriction on testing.
 export function scopedTask(prompt){
-  const core=prompt.replace(/(?:,?\s+)(?:(?:without (?:changing|editing|modifying)|(?:do not|don['’]t) (?:change|edit|modify|touch)) (?:the )?(?:ui|docs?|documentation|readme|styles?|css)|only)[.!]?\s*$/i,'');
+  const core=prompt.replace(/(?:,?\s+)(?:(?:without (?:changing|editing|modifying)|(?:do not|don['’]t) (?:change|edit|modify|touch)) (?:the )?(?:api|ui|docs?|documentation|readme|styles?|css)|only)[.!]?\s*$/i,'');
   if(core===prompt||!/^\s*(?:fix|repair|update|change|implement|refactor|improve)\s+[\w./-]+(?: +[\w./-]+){0,6}$/i.test(core)||
      /\b(?:no|not|never|skip|avoid|except|without|only|instead|why|ignore|stop|explain|read-only|disable|bypass|and|or)\b/i.test(core))return prompt;
   return core;
@@ -779,12 +779,17 @@ export function intentAllowed(prompt){
     .replace(/\b(?:no (?:package )?installs?|without installing (?:packages|dependencies)|do not install (?:packages|dependencies))(?=\s*(?:[,.!?\n]|$))/gi,'')
     .replace(/\bwith no (?:count|arguments?|inputs?|parameters?|options?|values?)\b/gi,'')
     .replace(/\binstead of (?:(?:one|two|three|zero|\d+)\b|(?:being )?(?:rounded|truncated|floored|ignored|removed|added)\b)/gi,'');
-  const action=/\b(?:fix|debug|repair|implement|add|update|investigate|resolve|diagnose|troubleshoot|correct|restore|refactor|revise|improve|change|address)\b/i;
+  const action=/\b(?:fix|edit|modify|debug|repair|implement|add|update|investigate|resolve|diagnose|troubleshoot|correct|restore|refactor|revise|improve|change|address)\b/i;
   const symptom=/\b(?:cannot|can['’]t|unable to|keeps? failing|crashes|stopped working|is broken|fails when|times out|timed out)\b/i;
-  if((!action.test(prompt)&&!symptom.test(prompt))||
-    /\b(?:no|not|never|don['’]t|skip|except|avoid|without|explain|ignore|only|instead|stop|describe|summarize|why|read[- ]only|shouldn['’]t|won['’]t)\b/i.test(intent))
-    return false;
-  return true;
+  const text=intent.toLowerCase().replace(/\s+/g,' ').trim();
+  const blockedTests=/\b(?:no|not|never|don['\u2019]t|skip|avoid|without|stop|shouldn['\u2019]t) (?:(?:also |ever )?run(?:ning)? |perform(?:ing)? |execut(?:e|ing) |do(?:ing)? )?(?:(?:the|any|all|unit|integration|automated|extra|new) )*(?:tests?|testing|checks?|checking|verification|validation|linting|lint)\b/;
+  const blockedEdits=/\b(?:read[- ]only|only (?:explain|describe|summarize)|explain only|instead of (?:editing|changing|modifying)|leave [\w./-]+ alone|ignore the first request|no (?:code )?(?:edits?|changes?|modifications?)|(?:not|never|don['\u2019]t|without|avoid|skip) (?:mak(?:e|ing) (?:any )?changes|edit(?:ing)?|chang(?:e|ing)|modify(?:ing)?|touch(?:ing)?|fix|update|implement))\b(?! (?:the )?(?:api|ui|docs?|documentation|readme|styles?|css)\b)/;
+  if(/(?:^|[.!;]\s*)skip [\w./-]+[.!]?$/i.test(text)||blockedTests.test(text)||blockedEdits.test(text)||/\b(?:not|don['\u2019]t|without)\b[^.!?;]*\bor run (?:tests|checks)\b/.test(text))return false;
+  return text.split(/[?!;]|\.(?=\s|$)/).some(part=>{
+    const clause=part.trim();
+    if(/^(?:why|how|what|when|where|who|which|does|is|should|explain|describe|summarize)\b/.test(clause))return false;
+    return action.test(clause)||symptom.test(clause);
+  });
 }
 function selectCandidate(root,prompt,exists,semantic=[]){
   if(!intentAllowed(prompt))return {reason:'No clear implementation request'};

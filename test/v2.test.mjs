@@ -296,6 +296,8 @@ test('output optimization requires explicit opt-in and a supported successful Cl
   put('cart.js',body);
   const read=(client='claude',stdout=body,stderr='')=>fire('dev','Bash',{command:'cat cart.js'},
     {stdout,stderr,isImage:false,interrupted:false},client);
+  const now=Date.now();
+  t.mock.method(Date,'now',()=>now);
   ask('dev','read cart');
   assert.deepEqual(read(),{});assert.deepEqual(read(),{});
   config(root,'on');
