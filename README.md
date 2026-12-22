@@ -1,8 +1,12 @@
 <p align="center"><img src="docs/media/logo.png" width="340" alt="RepoStride"></p>
 
-# Spend fewer tokens rediscovering the same tests
+# Stop paying for your AI to rediscover the same code.
 
-**RepoStride gives Claude Code and Codex local memory for recurring coding tasks.** When your agent has already found the right file and passed the same test twice, it can start the next fix with a short reminder.
+**Give your coding agent memory. Reduce repeated work. Save tokens.**
+
+RepoStride remembers which files and tests worked together in Claude Code and Codex. After two successful sessions, a short local reminder can help your agent skip the same search next time.
+
+**36.45% fewer total tokens** across [three small repeat tasks](#how-many-tokens-can-i-save) in an earlier Codex trial with matching history preloaded. Each task ran once per side. Savings vary, and unfamiliar tasks can use more tokens.
 
 [Watch the 13-second demo (MP4)](https://github.com/parth271216/RepoStride/releases/download/v10.2.0-beta.2/RepoStride-demo-13s.mp4) · [Try it locally](#quick-start) · [See token measurements](#how-many-tokens-can-i-save) · [Connect your agent](#use-it-in-your-project) · [MIT license](LICENSE)
 
