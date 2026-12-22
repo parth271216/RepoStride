@@ -8,7 +8,7 @@ RepoStride remembers which files and tests worked together in Claude Code, Codex
 
 **36.45% fewer total tokens** across [three small repeat tasks](#how-many-tokens-can-i-save) in an earlier Codex trial with matching history preloaded. Each task ran once per side. Savings vary, and unfamiliar tasks can use more tokens.
 
-[Watch the 13-second demo (MP4)](https://github.com/parth271216/RepoStride/releases/download/v10.2.0-beta.2/RepoStride-demo-13s.mp4) · [Try it locally](#quick-start) · [See token measurements](#how-many-tokens-can-i-save) · [Connect your agent](#use-it-in-your-project) · [MIT license](LICENSE)
+[12-second demo](https://github.com/parth271216/RepoStride/releases/download/v10.2.0-beta.4/RepoStride-wide.mp4) · [Vertical video](https://github.com/parth271216/RepoStride/releases/download/v10.2.0-beta.4/RepoStride-vertical.mp4)](https://github.com/parth271216/RepoStride/releases/download/v10.2.0-beta.2/RepoStride-demo-13s.mp4) · [Try it locally](#quick-start) · [See token measurements](#how-many-tokens-can-i-save) · [Connect your agent](#use-it-in-your-project) · [MIT license](LICENSE)
 
 ## What does it save?
 
@@ -20,7 +20,7 @@ Prior: edit shipping.js → node --test shipping.test.cjs
 
 That line costs about **15 tokens** in the offline demo. If the agent follows it, it can skip a broad search and keep the results out of its context. It still needs to inspect the code and test the fix. If it searches anyway, the hint can cost extra.
 
-![Offline demo with simulated edits. After two passing sessions, RepoStride suggests the shipping check. Changing the file suppresses the hint.](docs/media/tour.gif)
+![RepoStride recalls the shipping test after two successful sessions. Try npx repostride tour.](docs/media/tour.gif)
 
 ## Quick start
 
