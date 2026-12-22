@@ -4,7 +4,7 @@
 
 **Give your coding agent memory. Reduce repeated work. Save tokens.**
 
-RepoStride remembers which files and tests worked together in Claude Code and Codex. After two successful sessions, a short local reminder can help your agent skip the same search next time.
+RepoStride remembers which files and tests worked together in Claude Code, Codex and [DeepSeek Harness](#deepseek-harness-experimental). After two successful sessions, a short local reminder can help your agent skip the same search next time.
 
 **36.45% fewer total tokens** across [three small repeat tasks](#how-many-tokens-can-i-save) in an earlier Codex trial with matching history preloaded. Each task ran once per side. Savings vary, and unfamiliar tasks can use more tokens.
 
@@ -75,6 +75,12 @@ Replace `login.js` with a real file. Review hook permissions before enabling the
 ## Agent compatibility
 
 Claude Code and Codex have built-in integrations. Other local stdio MCP clients can request workflows and plans. MCP alone does not import their history or teach RepoStride new workflows. [MCP setup and untested clients](docs/GUIDE.md#agent-compatibility)
+
+### DeepSeek Harness (experimental)
+
+In **Add plugin**, paste https://github.com/parth271216/RepoStride or select the unpacked release folder containing package.json and cordis.patch.yml. For npm installs, use `repostride` only with version 10.2.0-beta.4 or newer. Restart Harness and open a trusted project where you want to enable local learning.
+
+Ask “Use repostride_recall to find the test for updating postage.” Substitute a recurring task from your own project. The tool uses the session workspace and returns a short hint or a no-match message. While enabled, the plugin automatically records local workflow evidence in the project’s private .repostride folder. It learns from successful str_replace_editor edits followed by supported foreground bash tests in the same completed turn. Two independent sessions must agree. It skips remote workspaces, does not import old Harness chats and never runs suggested commands itself. Recall is on demand. We tested simulated sessions with real test commands in Harness 0.3.0-rc.4. Live DeepSeek conversations and savings remain unverified. Tool calls and results can consume tokens. Review suggestions before use.
 
 ## What stays local?
 

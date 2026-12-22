@@ -1,7 +1,7 @@
 {
   "name": "repostride",
-  "version": "10.2.0-beta.2",
-  "description": "Local workflow memory for coding agents. Find past checks in Claude Code and Codex history and reduce repeated output.",
+  "version": "10.2.0-beta.4",
+  "description": "Save tokens on repeat coding tasks with local workflow memory for Claude Code, Codex and DeepSeek Harness.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -15,7 +15,8 @@
     "src",
     "docs/GUIDE.md",
     "LICENSE",
-    "BENCHMARKS.md"
+    "BENCHMARKS.md",
+    "cordis.patch.yml"
   ],
   "keywords": [
     "codex",
@@ -23,11 +24,12 @@
     "agent-memory",
     "developer-tools",
     "terminal",
-    "token-optimization"
+    "token-optimization",
+    "deepseek-harness"
   ],
   "scripts": {
     "start": "node bin/repostride.mjs tour",
-    "test": "node --test test/repostride.test.mjs test/integration.test.mjs test/v2.test.mjs test/v4.test.mjs test/v5.test.mjs test/v6.test.mjs test/v7.test.mjs test/v71.test.mjs test/v72.test.mjs test/v73.test.mjs test/shared.test.mjs test/v74.test.mjs test/v8.test.mjs test/v9.test.mjs test/v10.test.mjs test/v101.test.mjs test/repeat.test.mjs",
+    "test": "node --test test/repostride.test.mjs test/integration.test.mjs test/v2.test.mjs test/v4.test.mjs test/v5.test.mjs test/v6.test.mjs test/v7.test.mjs test/v71.test.mjs test/v72.test.mjs test/v73.test.mjs test/shared.test.mjs test/v74.test.mjs test/v8.test.mjs test/v9.test.mjs test/v10.test.mjs test/v101.test.mjs test/repeat.test.mjs test/dsh.test.mjs",
     "benchmark:skills": "node bench/skills.mjs",
     "benchmark:history": "node bench/history10.mjs",
     "benchmark:output": "node bench/output9.mjs",
@@ -37,5 +39,15 @@
     "benchmark:stress": "node bench/stress.mjs",
     "benchmark:contrast": "node bench/contrast.mjs",
     "benchmark:routing": "node bench/routing.mjs"
+  },
+  "main": "./src/dsh.mjs",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parth271216/RepoStride.git"
   }
 }
