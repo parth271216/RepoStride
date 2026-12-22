@@ -4,7 +4,7 @@
 
 **RepoStride gives Claude Code and Codex local memory for recurring coding tasks.** When your agent has already found the right file and passed the same test twice, it can start the next fix with a short reminder.
 
-[Try the demo](#quick-start) · [See token measurements](#how-many-tokens-can-i-save) · [Connect your agent](#use-it-in-your-project) · [MIT license](LICENSE)
+[Watch the 13-second demo (MP4)](https://github.com/parth271216/RepoStride/releases/download/v10.2.0-beta.2/RepoStride-demo-13s.mp4) · [Try it locally](#quick-start) · [See token measurements](#how-many-tokens-can-i-save) · [Connect your agent](#use-it-in-your-project) · [MIT license](LICENSE)
 
 ## What does it save?
 
