@@ -766,6 +766,13 @@ export function stripFileScope(text,counts=[]){
     return '';
   });
 }
+// Strip only a trailing constraint on edits, never a restriction on testing.
+export function scopedTask(prompt){
+  const core=prompt.replace(/(?:,?\s+)(?:(?:without (?:changing|editing|modifying)|(?:do not|don['’]t) (?:change|edit|modify|touch)) (?:the )?(?:ui|docs?|documentation|readme|styles?|css)|only)[.!]?\s*$/i,'');
+  if(core===prompt||!/^\s*(?:fix|repair|update|change|implement|refactor|improve)\s+[\w./-]+(?: +[\w./-]+){0,6}$/i.test(core)||
+     /\b(?:no|not|never|skip|avoid|except|without|only|instead|why|ignore|stop|explain|read-only|disable|bypass|and|or)\b/i.test(core))return prompt;
+  return core;
+}
 export function intentAllowed(prompt){
   // A restriction on which files to edit still allows a reminder about tests.
   const intent=stripFileScope(prompt).replace(/\b(?:edit|change|update|use apply_patch on) (?:the )?(?:implementation|source files?) only(?=[.!?]|$)/gi,'')
@@ -829,9 +836,16 @@ export function selectProcedure(root,prompt,exists,semantic=[]){
 export function decision(root,prompt,exists,semantic=[]){
   const limit=budget(root);
   if(limit===0)return {reason:'Reminders disabled',reviewOnly:true};
-  const selection=selectProcedure(root,prompt,exists,semantic);
-  if(!selection.best)return selection;
-  return offerFor(root,prompt,selection.best,limit);
+  const core=scopedTask(prompt);
+  const selection=selectProcedure(root,core,exists,semantic);
+  if(!selection.best)return core===prompt?selection:{...selection,reviewOnly:true};
+  const hint=offerFor(root,core,selection.best,limit);
+  if(core===prompt)return hint;
+  const cmd=selection.best.command;
+  if(!hint.ctx||!trailingTest(cmd)||!hint.ctx.includes(cmd))return {reviewOnly:true,reason:'No verified test in scope'};
+  const ctx='Prior check: '+cmd;
+  if(units(ctx)>limit||units(ctx)>units(hint.ctx))return {reviewOnly:true,reason:'Check exceeds hint budget'};
+  return {ctx,estimatedHint:units(ctx),id:hint.id};
 }
 export function trailingTest(cmd){
   return valid(cmd)&&(!/^(?:npm|bun|pnpm|yarn) run /.test(cmd)||/\brun test(?::|$)/.test(cmd));

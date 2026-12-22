@@ -75,6 +75,12 @@ Open the printed local link to see workflows and usage. By default, RepoStride s
 
 Replace `login.js` with a real file. Review hook permissions before enabling them. Your usual provider charges apply when you invoke an agent. [Setup and removal](docs/GUIDE.md#learn-from-work) · [Other agents via MCP](#agent-compatibility)
 
+### Upgrading from Beta 2 or Beta 4
+
+After installing Beta 5, run `repostride init --agent codex` or `repostride init --agent claude` again in each connected project. Restart the agent and review the updated hooks. RepoStride preserves the previous runtime and your workflow memory.
+
+Run `repostride verify` after a prompt and a tool call. It distinguishes missing events from a prompt that produced no hint. A returned hint does not prove the agent displayed or used it. If hooks are unavailable, run `repostride decide "Update postage"` with your own task for a manual preview.
+
 ## When does RepoStride help?
 
 - **Repeated fixes.** Two independent successful sessions can establish a workflow. A short reminder points to the file and test. Changed files or conflicting evidence can suppress it.

@@ -1,3 +1,4 @@
+import {version} from './version.mjs';
 const fmt=n=>n.toLocaleString('en-US');
 const bytes=n=>n>1e6?(n/1e6).toFixed(2)+' MB':n>1000?(n/1e3).toFixed(1)+' kB':fmt(n)+' B';
 const pct=r=>r.before?((1-r.after/r.before)*100).toFixed(1)+'%':'—';
@@ -54,7 +55,7 @@ aside{font-size:13px;border-left:3px solid #267c61;padding:10px;background:#eff9
 @media print{button,select{display:none}body{background:white}section{print-color-adjust:exact}details{break-inside:avoid}}
 </style>
 <main>
-<header><strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#143b33"/><path d="M8 23V9h11a5 5 0 0 1 0 10h-4l6 6M8 15h7" stroke="#bcfa88" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>RepoStride</strong><nav><small>Local analysis · v10.2.0-beta.2</small><button id="print">Print report</button></nav></header>
+<header><strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#143b33"/><path d="M8 23V9h11a5 5 0 0 1 0 10h-4l6 6M8 15h7" stroke="#bcfa88" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>RepoStride</strong><nav><small>Local analysis · v${version}</small><button id="print">Print report</button></nav></header>
 <h1>${mode}</h1><p>${mode==='Sample workspace'?'Illustrative events. ':''}Repeated setup errors, possible recoveries and a replay of shorter tool output.</p>
 <section><div><small>Logs analyzed</small><b>${fmt(r.logs)}</b><span>${r.duplicates} duplicates excluded</span></div><div><small>Commands</small><b>${fmt(r.commands)}</b><span>${fmt(r.ignored)} incomplete or unpaired</span></div><div><small>Nonzero exits</small><b>${fmt(r.failed)}</b><span>May include expected checks</span></div><div><small>Folded bytes saved</small><b>${pct(r)}</b><span>${bytes(r.before)} → ${bytes(r.after)}</span></div></section>
 <div class="lower" style="margin:0 0 16px"><h2>Recommended next steps</h2>${r.recommendations.map(s=>"<p>→ "+s+"</p>").join("")}</div><article><div><div class="row"><h2>Setup signals</h2><select id="kind" aria-label="Filter signals"><option value="">All types</option><option value="tool">Commands</option><option value="module">Python modules</option><option value="script">Test scripts</option></select></div>

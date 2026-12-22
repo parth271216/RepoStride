@@ -1,3 +1,4 @@
+import {version} from './version.mjs';
 import {createInterface} from 'node:readline';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,7 +36,7 @@ export async function serve(root){
     if(method==='initialize'&&!state){
       state=1;
       send({result:{protocolVersion:versions.includes(params?.protocolVersion)?params.protocolVersion:versions[0],
-        capabilities:{tools:{}},serverInfo:{name:'repostride',version:'10.2.0-beta.2'}}});
+        capabilities:{tools:{}},serverInfo:{name:'repostride',version:version}}});
       continue;
     }
     if(state!==2){error(-32002,'Initialize first');continue}

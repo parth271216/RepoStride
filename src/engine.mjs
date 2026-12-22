@@ -223,9 +223,14 @@ export function recall(cwd){
   }
   return records;
 }
+export function hookWorkspace(row,cwd){
+  if(!row)return false;
+  if(row.cwd==null)return true;
+  if(typeof row.cwd!=='string'||!path.isAbsolute(row.cwd))return false;
+  try{return fs.realpathSync(row.cwd)===fs.realpathSync(cwd)}catch{return false}
+}
 export function hook(row,cwd,client='manual',evaluated){
-  if(row?.cwd&&path.resolve(row.cwd)!==path.resolve(cwd))return {};
-  if(!row||!fs.existsSync(db(cwd)))return {};
+  if(!hookWorkspace(row,cwd)||!fs.existsSync(db(cwd)))return {};
   ensure(cwd);
   try{health(cwd,client,row)}catch{}
   if(row.hook_event_name==='PreCompact'&&row.session_id){

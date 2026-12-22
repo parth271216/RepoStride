@@ -110,8 +110,10 @@ export function parseLog(raw) {
 export function hookEvent(row) {
   const r=row.tool_response;
   const output=typeof r==='string'?r:row.error??r?.aggregated_output??r?.output??[r?.stdout,r?.stderr].filter(Boolean).join('\n');
-  const code=row.hook_event_name==='PostToolUseFailure'?1:
-    r?.exit_code??r?.exitCode??r?.returncode??(typeof r==='string'?r.match(/^(?:Process exited with code|Exit code:)[ \t]*(-?\d+)[ \t]*(?:\r?\n|$)/i)?.[1]:undefined);
+  // Unified exec can prepend timing metadata. Never accept status text buried in stdout.
+  const header=typeof r==='string'?r.match(/^(?:Chunk ID: [a-f0-9]+\r?\n)?Wall time: [0-9]+(?:\.[0-9]+)? seconds?\r?\nProcess exited with code (-?\d+)\r?\n(?:Original token count: \d+\r?\n)?Output:\r?\n/i):null;
+  const code=row.hook_event_name==='PostToolUseFailure'||row.error||r?.is_error||r?.interrupted===true?1:
+    r?.exit_code??r?.exitCode??r?.returncode??header?.[1]??(typeof r==='string'?r.match(/^(?:Process exited with code|Exit code:)[ \t]*(-?\d+)[ \t]*(?:\r?\n|$)/i)?.[1]:undefined);
   // Don't infer success from an absent exit status for Codex.
   const fallback=r && typeof r==='object' && typeof r.stdout==='string' && r.interrupted===false ? 0 : undefined;
   const status=code??fallback;

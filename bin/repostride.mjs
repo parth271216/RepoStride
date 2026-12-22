@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {version} from '../src/version.mjs';
 import fs from 'node:fs';
 import {handoff,efficiency} from '../src/continuity.mjs';
 import path from 'node:path';
@@ -22,7 +23,7 @@ import {spawnSync} from 'node:child_process';
 import {compact,compactCommand} from '../src/compact.mjs';
 import {parseLog} from '../src/events.mjs';
 import {tools} from '../src/events.mjs';
-import {init,load,analyze,remember,recall,hook,maxSize,sessionOutput} from '../src/engine.mjs';
+import {init,load,analyze,remember,recall,hook,hookWorkspace,maxSize,sessionOutput} from '../src/engine.mjs';
 import {terminal,html} from '../src/report.mjs';
 
 const args=process.argv.slice(2), cmd=args.shift()||'help';
@@ -44,7 +45,7 @@ const quick = `RepoStride 10.2 | Local memory for coding agents
   repostride ui --history           Explore memory and refresh past workflows
 
 Optional: setup --ai downloads local search. See repostride help all for more.`;
-const help = `RepoStride 10.2.0-beta.2 · Intelligent · Local memory for coding agents
+const help = `RepoStride ${version} · Intelligent · Local memory for coding agents
 
   repostride setup [--no-git] [--history] [--ai]  Map this repo, optionally scan chats or add AI
   repostride init [--no-history] [--no-git]  Map this project and recent local agent logs
@@ -199,7 +200,7 @@ function demo(){
 const json=value=>console.log(JSON.stringify(value,null,2));
 try{
   if(cmd==='help'||cmd==='--help'||cmd==='-h')console.log(args[0]==='all'?help:quick);
-  else if(cmd==='--version'||cmd==='-v')console.log('10.2.0-beta.2');
+  else if(cmd==='--version'||cmd==='-v')console.log(version);
   else if(cmd==='meter'&&(!args.length||args.join(' ')==='--pass'))await meter(args.length>0);
   else if(cmd==='compare'&&args.length&&args.length%2===0)json(await (await import('../src/compare.mjs')).compare(...args));
   else if(cmd==='tour'&&!args.length)(await import('../src/tour.mjs')).tour();
@@ -389,7 +390,7 @@ try{
   else if(cmd==='hook'){
     const event=JSON.parse(fs.readFileSync(0,'utf8'));
     const evaluate=event?.hook_event_name==='UserPromptSubmit'&&event.session_id&&typeof event.prompt==='string'&&
-      (!event.cwd||path.resolve(event.cwd)===cwd)&&fs.existsSync(path.join(cwd,'.repostride','.gitignore'));
+      hookWorkspace(event,cwd)&&fs.existsSync(path.join(cwd,'.repostride','.gitignore'));
     const result=evaluate?await assist(cwd,event.prompt):undefined;
     console.log(JSON.stringify(hook(event,cwd,args[0],result)));
   }else if(cmd==='run'||cmd==='compact')filter(cmd==='run');

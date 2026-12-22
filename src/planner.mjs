@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {library,graph,chain,selectProcedure,budget,offerFor,intentAllowed,compositionRows} from './library.mjs';
+import {scopedTask,decision,library,graph,chain,selectProcedure,budget,offerFor,intentAllowed,compositionRows} from './library.mjs';
 import {infer,fitInferred,checkList,reliable} from './skills.mjs';
 import {evidenceFor,smartDecision} from './semantic.mjs';
 import {signature,valid} from './procedures.mjs';
@@ -90,6 +90,7 @@ export function fitPlan(result,limit){
   return {ids:base.ids,ctx,level:ctx===checks?'check':'route',warning,estimatedHint:units(ctx),reason:'Verified project plan'};
 }
 export async function assist(root,task,expand=false){
+  if(scopedTask(task)!==task)return decision(root,task,available);
   const limit=budget(root);
   if(!limit)return smartDecision(root,task);
   if(!expand&&split(task).length===1){

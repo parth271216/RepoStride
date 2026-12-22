@@ -1,3 +1,4 @@
+import {version} from './version.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -38,16 +39,16 @@ function command(cwd){
     if(/[\r\n"'$%!\x60]/.test(s))throw Error('Choose a stable installation path without shell expansion characters.');
     return '"'+s.replaceAll('\\','/')+'"';
   };
-  return quote(process.execPath)+' '+quote(path.join(cwd,'.repostride','runtime-10.2.0-beta.2','bin','repostride.mjs'))+' hook';
+  return quote(process.execPath)+' '+quote(path.join(cwd,'.repostride','runtime-'+version,'bin','repostride.mjs'))+' hook';
 }
 function installRuntime(cwd){
-  const target=path.join(cwd,'.repostride','runtime-10.2.0-beta.2');
+  const target=path.join(cwd,'.repostride','runtime-'+version);
   const source=path.dirname(path.dirname(launch));
   for(const folder of [target,path.join(target,'bin'),path.join(target,'src')]){
     if(!fs.existsSync(folder))fs.mkdirSync(folder,{mode:0o700});
     if(!fs.lstatSync(folder).isDirectory())throw Error('Unexpected runtime path.');
   }
-  for(const f of ['bin/repostride.mjs',...fs.readdirSync(path.join(source,'src')).filter(f=>f.endsWith('.mjs')).map(f=>'src/'+f)]){
+  for(const f of ['package.json','bin/repostride.mjs',...fs.readdirSync(path.join(source,'src')).filter(f=>f.endsWith('.mjs')).map(f=>'src/'+f)]){
     const contents=read(path.join(source,f));
     const dest=path.join(target,f),old=read(dest);
     if(old!==null&&old!==contents)throw Error('Local runtime differs from installed copy. Review it before reconnecting.');
@@ -63,7 +64,15 @@ export function verify(cwd,activity,now=Date.now()){
   const result=[];
   for(const [client,settings] of Object.entries(files)){
     const status=configure(cwd,'status',client);
-    if(!status.includes(' · configured · ')){result.push(status);continue}
+    if(!status.includes(' · configured · ')){
+      result.push(status);
+      if(status.includes('partial or moved'))result.push('  Reconnect with repostride init --agent '+client+' and review hook trust after restarting.');
+      continue;
+    }
+    if(client==='claude'&&parse(read(path.join(cwd,settings))).disableAllHooks===true){
+      result.push('claude · hooks disabled in '+settings+' · use repostride decide for manual hints');
+      continue;
+    }
     const since=Math.max(Math.floor(fs.statSync(path.join(cwd,settings)).mtimeMs),now-86400000);
     const events=activity[client]||{};
     const recent=key=>{
@@ -72,12 +81,16 @@ export function verify(cwd,activity,now=Date.now()){
     };
     const prompt=recent('UserPromptSubmit'),tool=recent('PostToolUse');
     result.push(status);
+    if(prompt)result.push(recent('HintReturned')?
+      '  RepoStride returned a hint. Client display and use are not confirmed.':
+      '  Prompts reached RepoStride. No hint returned since setup or in the last 24 hours. Try repostride decide "your task".');
     if(prompt&&tool){
       result.push('  Received prompt and tool events within 24 hours. Last tool event '+events.PostToolUse);
     }else{
       result.push('  Still waiting for '+(!prompt&&!tool?'prompt and tool events':prompt?'a tool event':'a prompt event')+'.');
       result.push('  Restart the client in this folder. '+(client==='codex'?
         'Review project trust and /hooks in Codex.':'Review project permissions and /hooks in Claude Code.'));
+      result.push('  Manual fallback: repostride decide "your task". No automatic hint is guaranteed.');
       result.push('  Ask it to read a project file with a shell command, then run repostride verify again.');
     }
   }
@@ -106,7 +119,8 @@ export function configure(cwd,mode,choice='auto'){
       return group?.matcher===expected;
     });
     if(mode==='status'){
-      reports.push(name+' · '+(ready&&fs.existsSync(path.join(cwd,'.repostride','runtime-10.2.0-beta.2','bin','repostride.mjs'))?'configured':count?'partial or moved':'off')+' · '+location);continue;
+      const runtime=path.join(cwd,'.repostride','runtime-'+version);
+      reports.push(name+' · '+(ready&&['bin/repostride.mjs','package.json','src/version.mjs'].every(file=>fs.existsSync(path.join(runtime,file)))?'configured':count?'partial or moved':'off')+' · '+location);continue;
     }
     if((mode==='init'&&ready)||(mode==='disconnect'&&!count)){
       reports.push(name+' · already '+(ready?'configured':'off'));continue;
