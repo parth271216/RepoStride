@@ -32,6 +32,16 @@ npx repostride tour
 
 Prefer to inspect the code? [Download the source](https://github.com/parth271216/RepoStride/archive/refs/heads/main.zip), extract it and run `npm start` from the source folder.
 
+### Connect your agent
+
+| Agent | Install and connect | Recall |
+|---|---|---|
+| Claude Code | Run `npm install -g repostride`, then `repostride init --agent claude` in your project. | Automatic with hooks enabled |
+| Codex | Run `npm install -g repostride`, then `repostride init --agent codex` in your project. | Automatic with hooks enabled |
+| [DeepSeek Harness](#deepseek-harness-experimental) (experimental) | Select **Add plugin → Official npm registry**, enter `repostride`, click **Install**, then restart Harness. | Ask for `repostride_recall` |
+
+All three learn from supported local workflows. Review any hook prompts before enabling them in a trusted project.
+
 ## How many tokens can I save?
 
 **Token savings vary depending on the task and what your agent searches.** The biggest difference we saw was on tasks the agent had done before. In three small exercises with matching workflows already in memory, Codex ran six shell commands instead of nine.
@@ -78,7 +88,7 @@ Claude Code and Codex have built-in integrations. Other local stdio MCP clients 
 
 ### DeepSeek Harness (experimental)
 
-In **Add plugin**, paste https://github.com/parth271216/RepoStride or select the unpacked release folder containing package.json and cordis.patch.yml. For npm installs, use `repostride` only with version 10.2.0-beta.4 or newer. Restart Harness and open a trusted project where you want to enable local learning.
+Select **Add plugin → Official npm registry**, enter `repostride` and click **Install**. Restart Harness and open a trusted project. We verified that Harness installed [10.2.0-beta.4](https://www.npmjs.com/package/repostride/v/10.2.0-beta.4) by name in a clean profile. Alternatively, extract the [plugin ZIP](https://github.com/parth271216/RepoStride/releases/download/v10.2.0-beta.4/RepoStride-Harness-beta4.zip) and select its `package` folder in **Add plugin**. Keep the folder in place.
 
 Ask “Use repostride_recall to find the test for updating postage.” Substitute a recurring task from your own project. The tool uses the session workspace and returns a short hint or a no-match message. While enabled, the plugin automatically records local workflow evidence in the project’s private .repostride folder. It learns from successful str_replace_editor edits followed by supported foreground bash tests in the same completed turn. Two independent sessions must agree. It skips remote workspaces, does not import old Harness chats and never runs suggested commands itself. Recall is on demand. We tested simulated sessions with real test commands in Harness 0.3.0-rc.4. Live DeepSeek conversations and savings remain unverified. Tool calls and results can consume tokens. Review suggestions before use.
 
