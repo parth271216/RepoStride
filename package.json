@@ -1,6 +1,6 @@
 {
   "name": "repostride",
-  "version": "10.2.0-beta.5",
+  "version": "10.2.0-beta.6",
   "description": "Save tokens on repeat coding tasks with local workflow memory for Claude Code, Codex and DeepSeek Harness.",
   "type": "module",
   "license": "MIT",
