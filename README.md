@@ -20,10 +20,10 @@ That line costs about **15 tokens** in the offline demo. If the agent follows it
 
 ## Quick start
 
-Run this with **Node.js 20+ and npm**. It downloads the pinned beta from GitHub, simulates two edits and runs real tests in a temporary folder. No API key, model download or chat access required.
+Run this with **Node.js 20+ and npm**. It downloads the [current beta from npm](https://www.npmjs.com/package/repostride), simulates two edits and runs real tests in a temporary folder. No API key, model download or chat access required.
 
 ```sh
-npx https://github.com/parth271216/RepoStride/releases/download/v10.2.0-beta.2/repostride-10.2.0-beta.2.tgz tour
+npx repostride tour
 ```
 
 Prefer to inspect the code? [Download the source](https://github.com/parth271216/RepoStride/archive/refs/heads/main.zip), extract it and run `npm start` from the source folder.
@@ -43,7 +43,7 @@ Both sides passed the targeted checks. Each task ran once per side using an earl
 Install the beta once, then run `repostride start` inside a trusted project.
 
 ```sh
-npm install -g https://github.com/parth271216/RepoStride/releases/download/v10.2.0-beta.2/repostride-10.2.0-beta.2.tgz
+npm install -g repostride
 repostride start
 ```
 
