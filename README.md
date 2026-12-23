@@ -26,6 +26,12 @@ This downloads the [current beta](https://www.npmjs.com/package/repostride), sim
 
 Prefer to inspect the code? [Download the source](https://github.com/parth271216/RepoStride/archive/refs/heads/main.zip), extract it and run `npm start` from the source folder.
 
+## Start in Claude Code. Continue in Codex.
+
+Suppose you change shipping rates in Claude Code. In two separate sessions, you edit `shipping.js` and the same test passes. A week later, you open a fresh Codex chat and ask to update postage. If the files are still current and the task matches, RepoStride can point Codex to `shipping.js` and `node --test shipping.test.cjs`.
+
+[Enable both integrations](#connect-your-agent) in the same local project folder. They share verified workflows through `.repostride/`. Your full Claude Code conversation stays out of the reminder.
+
 ## What happens when you come back a week later?
 
 > **The more recurring work you do within the same project, the more useful RepoStride can become.**
