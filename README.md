@@ -12,7 +12,7 @@ Open source · Local memory · No required AI model or RepoStride subscription
 
 ![Two successful sessions teach RepoStride which test to run when postage changes.](docs/media/tour.gif)
 
-[Demo videos and releases](https://github.com/parth271216/RepoStride/releases) · [Connect your agent](#connect-your-agent) · [Token measurements](#how-many-tokens-can-i-save) · [MIT license](LICENSE)
+[Demo videos and releases](https://github.com/parth271216/RepoStride/releases) · [Connect your agent](#connect-your-agent) · [MIT license](LICENSE)
 
 ## Quick start
 
@@ -62,16 +62,6 @@ You don’t have to say “remember this.” Claude Code and Codex can learn and
 | [DeepSeek Harness](#deepseek-harness-experimental) (experimental) | Select **Add plugin → Official npm registry**, enter `repostride`, click **Install**, then restart Harness. | Ask for `repostride_recall` |
 
 All three learn from supported local workflows. Review any hook prompts before enabling them in a trusted project.
-
-## How many tokens can I save?
-
-**78,463 fewer total tokens across three small repeat tasks** in an earlier Codex trial. We preloaded matching workflows. Codex ran six shell commands with memory and nine without it. This small trial cannot predict your savings or how much faster a task will finish.
-
-| Earlier Codex trial | Plain Codex | With memory | Total token change | Uncached input change |
-|---|---:|---:|---:|---:|
-| [3 seeded repeat tasks](bench/repeat102b.json) | 215,255 | 136,792 | **36.45% fewer** | 32.48% fewer |
-
-Both sides passed the targeted checks. Each task ran once per side using an earlier build called Reflex. Unfamiliar work may see little benefit or extra overhead. These figures include cached input in the totals and **do not measure money saved**. [See every result, including unfamiliar bug fixes, and the limits of the comparison](BENCHMARKS.md).
 
 ## Use it in your project
 
